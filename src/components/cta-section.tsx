@@ -76,7 +76,10 @@ export function CtaSection({ bgUrl }: CtaSectionProps) {
             className="pointer-events-none absolute left-0 bottom-0 w-[30rem] sm:w-[36rem] lg:w-[42rem] h-[96px] sm:h-[112px] lg:h-[128px] object-cover object-bottom select-none"
           />
 
-          <div aria-hidden="true" className="absolute inset-0 bg-slate-950/65" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-b from-slate-950/25 via-slate-950/35 to-slate-950/50"
+          />
           <div className="relative">
             <h2 className="text-[34px] sm:text-4xl lg:text-5xl font-medium text-balance leading-[1.1] tracking-tight text-white max-w-2xl mx-auto [text-shadow:0_2px_20px_rgba(0,0,0,0.25)]">
               Ready to ship your first safe ad?
