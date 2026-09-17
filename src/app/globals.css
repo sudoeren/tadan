@@ -317,11 +317,8 @@ body {
   #site-content:not(:has(footer)) {
     padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
-  .site-footer > div { padding-bottom: 0; }
-  .site-footer .footer-card {
-    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+  .site-footer > div {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
   }
   html {
     scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
@@ -349,24 +346,46 @@ body {
 
 @media (max-width: 767px) {
   .home-hero {
-    background: #b9d8e4;
+    min-height: auto;
+    padding-bottom: 44px;
+    background: #f8fafb;
   }
   .home-hero-landscape {
-    background-size: auto 100%;
-    background-position: center bottom;
-    background-repeat: no-repeat;
+    background: radial-gradient(ellipse at 100% 0%, #dcebf1 0%, transparent 62%), linear-gradient(180deg, #f8fafb 65%, #fff);
   }
-  .home-hero-landscape::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(180deg, rgba(239,248,250,.25), rgba(245,250,251,.72) 38%, rgba(245,250,251,.7) 65%, transparent 88%);
+  .hero-top-space { height: 104px; }
+  .home-hero-content {
+    align-items: stretch;
+    text-align: left;
+    padding-inline: 24px;
   }
-  .home-hero .hero-grass {
-    height: 160px;
-    object-fit: cover;
-    object-position: center bottom;
+  .home-hero-content h1 {
+    max-width: 14ch;
+    font-size: clamp(40px, 11.8vw, 52px);
+    line-height: 1.02;
+    letter-spacing: -.045em;
   }
-  .home-hero-content > p { max-width: 21rem; }
+  .home-hero-content h1 > span:last-child { color: #c94708; }
+  .home-hero-content > p {
+    max-width: 23rem;
+    margin-top: 20px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #52616b;
+  }
+  .home-hero-content > form { margin-top: 24px; }
+  .home-hero-content > form > div:first-child {
+    border-radius: 18px;
+    background: #fff;
+    box-shadow: 0 8px 28px #17394d0a;
+  }
+  .home-hero-content > form > p { text-align: left; padding-left: 4px; }
+  .home-hero-content > div { justify-content: flex-start; }
+  .home-hero-content > div:last-child { gap: 4px; }
+  .home-hero-content > div:last-child > div {
+    padding-inline: 5px;
+    background: transparent;
+    justify-content: flex-start;
+  }
   .cta-landscape { background-position: center bottom; }
 }

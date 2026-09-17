@@ -171,10 +171,11 @@ export default function HomePage() {
     <>
       {/* The mobile hero leaves room for the bottom navigation. */}
       <section className="home-hero relative min-h-svh overflow-hidden flex flex-col">
-        <div aria-hidden="true" className="home-hero-landscape absolute inset-0 md:hidden" style={{ backgroundImage: `url(${BG_URL})` }} />
+        <div aria-hidden="true" className="home-hero-landscape absolute inset-0 md:hidden" />
+        <Logo aria-hidden="true" className="hero-watermark absolute -right-12 top-16 h-64 w-64 text-orange-500/[0.055] md:hidden" />
         <NavBar variant="transparent" />
 
-        <div className="relative z-[2] h-28 sm:h-32 md:h-auto md:flex-1 md:min-h-28 lg:min-h-36 shrink-0" />
+        <div className="hero-top-space relative z-[2] h-28 sm:h-32 md:h-auto md:flex-1 md:min-h-28 lg:min-h-36 shrink-0" />
 
         <div className="home-hero-content relative z-[2] flex flex-col items-center text-center px-5 max-w-5xl mx-auto w-full">
           <h1 className="text-gray-900 font-normal leading-[1.02] tracking-[-0.04em] text-[clamp(2.375rem,10.3vw,3rem)] text-balance sm:text-[68px] lg:text-[80px] xl:text-[92px]">
@@ -355,12 +356,12 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative z-[2] flex-1 min-h-28 md:min-h-12 lg:min-h-16 shrink-0" />
+        <div className="hidden md:block relative z-[2] flex-1 min-h-12 lg:min-h-16 shrink-0" />
 
         {/* Soft transition — tall, very gradual fade from hero bg to white */}
         <div
           aria-hidden
-          className="absolute bottom-0 left-0 right-0 z-0 h-64 sm:h-80 lg:h-96 pointer-events-none"
+          className="hidden md:block absolute bottom-0 left-0 right-0 z-0 h-64 sm:h-80 lg:h-96 pointer-events-none"
           style={{
             background:
               "linear-gradient(to bottom, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 25%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0.55) 75%, rgba(255,255,255,0.9) 92%, rgba(255,255,255,1) 100%)",
@@ -372,7 +373,7 @@ export default function HomePage() {
         <img
           src="/grass.png"
           alt=""
-          className="hero-grass pointer-events-none absolute md:fixed bottom-0 left-0 z-[1] md:z-[5] w-full select-none"
+          className="hero-grass hidden md:block pointer-events-none fixed bottom-0 left-0 z-[1] md:z-[5] w-full select-none"
           style={{
             opacity: grassOpacity,
             filter: `blur(${grassBlur}px)`,
@@ -382,7 +383,7 @@ export default function HomePage() {
       </section>
 
       {/* HOW IT WORKS — globe CTA */}
-      <section className="relative bg-white py-16 sm:py-20">
+      <section className="relative bg-white py-8 sm:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <GlobeFeatureSection />
         </div>

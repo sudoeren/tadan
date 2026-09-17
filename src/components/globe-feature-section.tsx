@@ -31,10 +31,10 @@ const GLOBE_CONFIG: COBEOptions = {
 
 export default function GlobeFeatureSection() {
   return (
-    <section className="relative w-full overflow-hidden rounded-3xl bg-gray-100 px-5 py-10 sm:px-12 sm:py-16 md:px-16 md:py-20">
-      <div className="flex flex-col-reverse items-center justify-between gap-6 md:flex-row">
+    <section id="globe-feature" className="relative w-full overflow-hidden rounded-3xl bg-gray-100 px-5 py-6 sm:px-8 sm:py-8 md:px-16 md:py-20">
+      <div className="flex flex-col-reverse items-center justify-between gap-5 md:gap-6 md:flex-row">
         <div className="z-10 max-w-xl text-left">
-          <h2 className="text-3xl sm:text-4xl font-normal text-gray-900 leading-[1.1] tracking-tight">
+          <h2 className="text-2xl md:text-4xl font-normal text-gray-900 leading-[1.25] md:leading-[1.1] tracking-tight">
             See how{" "}
             <span className="text-orange-500">tadan</span>{" "}
             <span className="text-gray-500">
@@ -44,7 +44,7 @@ export default function GlobeFeatureSection() {
           </h2>
           <Link
             href="#how-it-works"
-            className="group mt-7 inline-flex items-center justify-center gap-2 bg-gray-900 text-white text-sm font-medium pl-5 pr-1.5 py-1.5 rounded-full hover:bg-black transition-all duration-300"
+            className="group mt-5 md:mt-7 inline-flex min-h-11 items-center justify-center gap-2 bg-gray-900 text-white text-sm font-medium pl-5 pr-1.5 py-1.5 rounded-full hover:bg-black transition-all duration-300"
           >
             <span className="px-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
               See how it works
@@ -54,8 +54,8 @@ export default function GlobeFeatureSection() {
             </span>
           </Link>
         </div>
-        <div className="relative h-[180px] w-full max-w-xl">
-          <Globe className="absolute -bottom-12 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-bottom-20 sm:-right-40 sm:scale-150" />
+        <div className="relative aspect-square w-full max-w-[280px] shrink-0 md:aspect-auto md:h-[180px] md:max-w-xl md:shrink">
+          <Globe className="md:left-auto md:-bottom-20 md:-right-40 md:scale-150" />
         </div>
       </div>
     </section>
