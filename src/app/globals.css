@@ -369,16 +369,16 @@ body {
   }
   /* Grass shows only its bottom band. The PNG is ~83% transparent on top,
      so we render it at an explicit height instead of width-based scaling:
-     2000px tall -> the opaque band is ~340px, rising above the ~74px
+     1500px tall -> the opaque band is ~255px, sitting above the ~74px
      bottom dock while staying behind the hero content (z-1). */
-  .hero-grass { height: 420px; }
+  .hero-grass { height: 320px; }
   .hero-grass-img {
     position: absolute;
     bottom: 0;
     left: 50%;
     width: auto;
     max-width: none;
-    height: 2000px;
+    height: 1500px;
     transform: translateX(-50%);
   }
   .home-hero-content h1 {
