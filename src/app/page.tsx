@@ -171,8 +171,6 @@ export default function HomePage() {
     <>
       {/* The mobile hero leaves room for the bottom navigation. */}
       <section className="home-hero relative min-h-svh overflow-hidden flex flex-col">
-        <div aria-hidden="true" className="home-hero-landscape absolute inset-0 md:hidden" />
-        <Logo aria-hidden="true" className="hero-watermark absolute -right-12 top-16 h-64 w-64 text-orange-500/[0.055] md:hidden" />
         <NavBar variant="transparent" />
 
         <div className="hero-top-space relative z-[2] h-28 sm:h-32 md:h-auto md:flex-1 md:min-h-28 lg:min-h-36 shrink-0" />
@@ -356,7 +354,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="hidden md:block relative z-[2] flex-1 min-h-12 lg:min-h-16 shrink-0" />
+        <div className="relative z-[2] flex-1 min-h-12 lg:min-h-16 shrink-0" />
 
         {/* Soft transition — tall, very gradual fade from hero bg to white */}
         <div
@@ -369,17 +367,22 @@ export default function HomePage() {
         />
 
         {/* Grass — fixed, blurs & fades on scroll */}
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/grass.png"
-          alt=""
-          className="hero-grass hidden md:block pointer-events-none fixed bottom-0 left-0 z-[1] md:z-[5] w-full select-none"
+        <div
+          aria-hidden
+          className="hero-grass pointer-events-none fixed bottom-0 left-0 z-[1] md:z-[5] w-full overflow-hidden select-none"
           style={{
             opacity: grassOpacity,
             filter: `blur(${grassBlur}px)`,
             transition: "opacity 0.2s ease-out, filter 0.2s ease-out",
           }}
-        />
+        >
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/grass.png"
+            alt=""
+            className="hero-grass-img block w-full origin-bottom"
+          />
+        </div>
       </section>
 
       {/* HOW IT WORKS — globe CTA */}

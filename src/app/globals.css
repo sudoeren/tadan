@@ -346,46 +346,23 @@ body {
 
 @media (max-width: 767px) {
   .home-hero {
-    min-height: auto;
+    min-height: 100svh;
     padding-bottom: 44px;
-    background: #f8fafb;
   }
-  .home-hero-landscape {
-    background: radial-gradient(ellipse at 100% 0%, #dcebf1 0%, transparent 62%), linear-gradient(180deg, #f8fafb 65%, #fff);
+  .hero-top-space {
+    flex: 1 1 0%;
+    height: auto;
+    min-height: 104px;
   }
-  .hero-top-space { height: 104px; }
-  .home-hero-content {
-    align-items: stretch;
-    text-align: left;
-    padding-inline: 24px;
-  }
+  .hero-grass-img { transform: scale(3.5); }
   .home-hero-content h1 {
-    max-width: 14ch;
-    font-size: clamp(40px, 11.8vw, 52px);
-    line-height: 1.02;
-    letter-spacing: -.045em;
+    max-width: 15ch;
+    margin-inline: auto;
   }
-  .home-hero-content h1 > span:last-child { color: #c94708; }
   .home-hero-content > p {
     max-width: 23rem;
     margin-top: 20px;
-    font-size: 16px;
-    line-height: 1.6;
-    color: #52616b;
   }
   .home-hero-content > form { margin-top: 24px; }
-  .home-hero-content > form > div:first-child {
-    border-radius: 18px;
-    background: #fff;
-    box-shadow: 0 8px 28px #17394d0a;
-  }
-  .home-hero-content > form > p { text-align: left; padding-left: 4px; }
-  .home-hero-content > div { justify-content: flex-start; }
-  .home-hero-content > div:last-child { gap: 4px; }
-  .home-hero-content > div:last-child > div {
-    padding-inline: 5px;
-    background: transparent;
-    justify-content: flex-start;
-  }
   .cta-landscape { background-position: center bottom; }
 }
