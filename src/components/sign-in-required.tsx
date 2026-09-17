@@ -2,6 +2,7 @@ import Link from "next/link"
 import { ArrowRight } from "lucide-react"
 import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
+import { SignInButton } from "@/components/sign-in-button"
 
 interface SignInRequiredProps { message?: string }
 
@@ -21,9 +22,7 @@ export function SignInRequired({
             <Link href="/signup" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-medium text-white hover:bg-orange-600">
               Create free account <ArrowRight size={18} />
             </Link>
-            <Link href="/login" className="inline-flex min-h-12 items-center justify-center rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100">
-              Sign in
-            </Link>
+            <SignInButton className="min-h-12 px-5 py-3" />
           </div>
         </div>
       </main>

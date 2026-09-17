@@ -6,6 +6,7 @@ import { useSession, signOut } from "@/lib/auth-client"
 import { hasAuthed, markHasAuthed } from "@/lib/auth-state"
 import { ArrowUpRight, LayoutDashboard } from "lucide-react"
 import { Logo } from "@/components/logo"
+import { SignInButton } from "@/components/sign-in-button"
 
 const SCROLL_THRESHOLD = 8
 
@@ -127,12 +128,15 @@ export function NavBar({
               </button>
             </>
           ) : (
-            <Link
-              href={ctaHref}
-              className="bg-orange-500 text-white text-[13px] font-medium px-4 sm:px-5 py-2 rounded-full hover:bg-orange-600 transition-colors"
-            >
-              Get started
-            </Link>
+            <>
+              <SignInButton className="px-4 sm:px-5 py-2 text-[13px]" />
+              <Link
+                href={ctaHref}
+                className="bg-orange-500 text-white text-[13px] font-medium px-4 sm:px-5 py-2 rounded-full hover:bg-orange-600 transition-colors"
+              >
+                Get started
+              </Link>
+            </>
           )}
         </div>
       </div>

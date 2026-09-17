@@ -102,7 +102,12 @@ export function MobileNav() {
         {isAdmin && <Link href="/admin" onClick={() => setOpen(false)}>Admin panel <ArrowUpRight size={16} /></Link>}
         {isPending ? <span className={styles.pending}>Loading account…</span> : session ? (
           <button onClick={() => { void signOut(); setOpen(false) }}>Sign out <ArrowUpRight size={16} /></button>
-        ) : <Link className={styles.cta} href={ctaHref} onClick={() => setOpen(false)}>Get started <ArrowUpRight size={16} /></Link>}
+        ) : (
+          <>
+            <Link href="/login" onClick={() => setOpen(false)}>Sign in <ArrowUpRight size={16} /></Link>
+            <Link className={styles.cta} href={ctaHref} onClick={() => setOpen(false)}>Get started <ArrowUpRight size={16} /></Link>
+          </>
+        )}
       </div>
       <nav className={styles.dock} aria-label="Mobile navigation" data-open={open}>
         <div className={styles.tabs}>

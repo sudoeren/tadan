@@ -17,6 +17,7 @@ import {
 } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { NavBar } from "@/components/nav-bar"
+import { SignInButton } from "@/components/sign-in-button"
 import { cn } from "@/lib/utils"
 
 type Strength = {
@@ -456,13 +457,10 @@ export default function SignUpPage() {
                   <div className="flex-1 h-px bg-gray-200" />
                 </div>
 
-                <Link
-                  href="/login"
-                  className="group inline-flex w-full items-center justify-center gap-2 bg-white text-gray-900 text-sm font-medium ring-1 ring-gray-200 hover:ring-gray-900 px-5 py-3 rounded-full transition-all"
-                >
-                  I already have an account
-                  <ArrowUp className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                </Link>
+                <SignInButton
+                  label="I already have an account"
+                  className="w-full py-3"
+                />
               </>
             ) : (
               <>

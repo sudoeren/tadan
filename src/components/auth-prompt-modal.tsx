@@ -4,6 +4,7 @@ import { useEffect, useReducer, useSyncExternalStore } from "react"
 import { useRouter } from "next/navigation"
 import { useSession } from "@/lib/auth-client"
 import { ArrowRight, Info, X } from "lucide-react"
+import { SignInButton } from "@/components/sign-in-button"
 
 const STORAGE_KEY = "tadan:authPromptDismissed"
 
@@ -98,13 +99,10 @@ export default function AuthPromptModal({
               Create free account
               <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
             </button>
-            <button
-              type="button"
-              onClick={() => router.push(signinHref())}
-              className="text-[12px] font-medium text-gray-500 hover:text-gray-900 px-3 py-1.5 transition-colors"
-            >
-              Sign in
-            </button>
+            <SignInButton
+              href={signinHref()}
+              className="px-3.5 py-1.5 text-[12px] font-semibold"
+            />
           </div>
         </div>
         <button

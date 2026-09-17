@@ -19,6 +19,7 @@ import { BG_URL } from "@/components/background-layer"
 import GlobeFeatureSection from "@/components/globe-feature-section"
 import HowItWorksContent from "@/components/how-it-works-content"
 import { CtaSection } from "@/components/cta-section"
+import { SignInButton } from "@/components/sign-in-button"
 
 const GRASS_FADE_RANGE = 350
 
@@ -288,12 +289,10 @@ export default function HomePage() {
                       Create free account
                       <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                     </button>
-                    <Link
+                    <SignInButton
                       href={`/login?next=${encodeURIComponent(pendingNext)}`}
-                      className="text-[12px] font-medium text-gray-500 hover:text-gray-900 px-3 py-1.5 transition-colors"
-                    >
-                      Sign in
-                    </Link>
+                      className="px-3.5 py-1.5 text-[12px] font-semibold"
+                    />
                   </div>
                 </div>
                 <button
