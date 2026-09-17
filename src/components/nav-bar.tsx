@@ -65,26 +65,26 @@ export function NavBar({
 
   const innerClasses = isTransparent
     ? [
-        "flex items-center justify-between mx-auto transition-all duration-300 ease-out",
+        "grid grid-cols-[1fr_auto_1fr] items-center mx-auto transition-all duration-300 ease-out",
         scrolled
           ? "h-20 sm:h-24 md:h-12 max-w-5xl md:max-w-2xl md:bg-white md:backdrop-blur-xl md:rounded-full md:ring-1 md:ring-black/5 md:shadow-lg md:shadow-black/5 px-5 sm:px-8 md:px-4"
           : "h-20 sm:h-24 max-w-5xl px-5 sm:px-8 lg:px-10",
       ].join(" ")
-    : "flex items-center justify-between h-20 sm:h-24 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10"
+    : "grid grid-cols-[1fr_auto_1fr] items-center h-20 sm:h-24 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10"
 
   const ctaHref = hasAuthedBefore ? "/login" : "/signup"
 
   return (
     <header className={`animate-fade-down ${headerClasses}`}>
       <div className={innerClasses}>
-        <Link href="/" className="text-orange-500 flex items-center gap-2 group">
+        <Link href="/" className="justify-self-start w-fit text-orange-500 flex items-center gap-2 group">
           <Logo className="w-5 h-5 sm:w-6 sm:h-6" />
           <span className="text-lg sm:text-xl font-semibold tracking-tight">
             tadan
           </span>
         </Link>
 
-        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
+        <nav aria-label="Main navigation" className="justify-self-center hidden md:flex items-center gap-7">
           <Link
             href="/analyzer"
             className="text-[14px] font-medium text-gray-900 hover:text-gray-900 transition-colors"
@@ -105,7 +105,7 @@ export function NavBar({
           </Link>
         </nav>
 
-        <div className="hidden md:flex items-center gap-3">
+        <div className="justify-self-end hidden md:flex items-center gap-3">
           {isPending ? (
             <div className="h-9 w-20 animate-pulse rounded-full bg-gray-100" />
           ) : session ? (
