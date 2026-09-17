@@ -579,6 +579,8 @@ function AuthForm({ mode }: { mode: AuthMode }) {
             Back to edit
           </button>
         </p>
+
+        <LegalNote />
       </>
     )
   }
