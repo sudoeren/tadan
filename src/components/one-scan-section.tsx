@@ -4,7 +4,7 @@ import { Logo } from "@/components/logo"
 
 export default function OneScanSection() {
   return (
-    <section className="relative z-[2] py-16 sm:py-20">
+    <section id="platform-comparison" className="relative z-[2] py-16 sm:py-20">
       <div className="max-w-5xl mx-auto px-5 sm:px-8">
         <div className="text-center mb-10">
           <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.05] tracking-tight text-gray-900">
@@ -15,9 +15,9 @@ export default function OneScanSection() {
             check your copy against every platform policy in one pass.
           </p>
 
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
+          <div className="mt-8 grid grid-cols-1 items-center gap-4 md:grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] md:gap-6">
             {/* Old way */}
-            <div className="flex flex-col items-center rounded-xl border border-gray-200 min-w-0 bg-white p-5 sm:p-8">
+            <div style={{ borderColor: "#e5e7eb" }} className="flex flex-col items-center rounded-xl border min-w-0 bg-white p-5 sm:p-8">
               <div className="mb-3 text-xs font-medium uppercase tracking-wide text-gray-400">
                 Old way
               </div>

@@ -57,8 +57,8 @@ export function NavBar({
 
   const headerClasses = isTransparent
     ? [
-        "fixed left-0 right-0 z-50 transition-all duration-300 ease-out",
-        scrolled ? "top-3 px-3 sm:top-4 sm:px-4" : "top-0 px-0",
+        "absolute md:fixed left-0 right-0 z-50 transition-all duration-300 ease-out",
+        scrolled ? "top-0 px-0 md:top-4 md:px-4" : "top-0 px-0",
       ].join(" ")
     : "relative"
 
@@ -66,7 +66,7 @@ export function NavBar({
     ? [
         "flex items-center justify-between mx-auto transition-all duration-300 ease-out",
         scrolled
-          ? "h-12 max-w-2xl bg-white backdrop-blur-xl rounded-full ring-1 ring-black/5 shadow-lg shadow-black/5 px-4"
+          ? "h-20 sm:h-24 md:h-12 max-w-5xl md:max-w-2xl md:bg-white md:backdrop-blur-xl md:rounded-full md:ring-1 md:ring-black/5 md:shadow-lg md:shadow-black/5 px-5 sm:px-8 md:px-4"
           : "h-20 sm:h-24 max-w-5xl px-5 sm:px-8 lg:px-10",
       ].join(" ")
     : "flex items-center justify-between h-20 sm:h-24 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10"

@@ -170,20 +170,21 @@ export default function HomePage() {
   return (
     <>
       {/* The mobile hero leaves room for the bottom navigation. */}
-      <section className="relative min-h-[calc(100svh-92px)] md:min-h-svh overflow-hidden flex flex-col">
+      <section className="home-hero relative min-h-svh overflow-hidden flex flex-col">
+        <div aria-hidden="true" className="home-hero-landscape absolute inset-0 md:hidden" style={{ backgroundImage: `url(${BG_URL})` }} />
         <NavBar variant="transparent" />
 
-        <div className="relative z-[2] flex-1 min-h-24 sm:min-h-28 lg:min-h-36 shrink-0" />
+        <div className="relative z-[2] h-28 sm:h-32 md:h-auto md:flex-1 md:min-h-28 lg:min-h-36 shrink-0" />
 
-        <div className="relative z-[2] flex flex-col items-center text-center px-5 max-w-5xl mx-auto w-full">
-          <h1 className="text-gray-900 font-normal leading-[1.02] tracking-[-0.04em] text-[clamp(2.25rem,10.5vw,3rem)] sm:text-[68px] lg:text-[80px] xl:text-[92px]">
+        <div className="home-hero-content relative z-[2] flex flex-col items-center text-center px-5 max-w-5xl mx-auto w-full">
+          <h1 className="text-gray-900 font-normal leading-[1.02] tracking-[-0.04em] text-[clamp(2.375rem,10.3vw,3rem)] text-balance sm:text-[68px] lg:text-[80px] xl:text-[92px]">
             <span className="block animate-fade-up">Ship compliant ads.</span>
             <span className="block animate-fade-up [animation-delay:100ms]">
               Not banned accounts.
             </span>
           </h1>
 
-          <p className="animate-fade-up [animation-delay:220ms] mt-5 sm:mt-6 text-gray-600 text-base sm:text-lg lg:text-xl leading-relaxed max-w-xl">
+          <p className="animate-fade-up [animation-delay:220ms] mt-5 sm:mt-6 text-gray-700 text-[15px] sm:text-lg lg:text-xl leading-relaxed max-w-xl">
             Scan ad copy and landing pages against Meta, Google, TikTok, and
             Taboola policies. Get safe rewrites that keep your hook.
           </p>
@@ -230,7 +231,7 @@ export default function HomePage() {
                 type="text"
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
-                placeholder="Paste your ad copy or landing page URL…"
+                placeholder="Ad copy or landing page URL…"
                 className="min-w-0 flex-1 bg-transparent text-sm sm:text-[15px] text-gray-900 placeholder:text-gray-400 outline-none py-2"
                 aria-label="Search ad content or URL"
               />
@@ -339,14 +340,14 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="animate-fade-up [animation-delay:580ms] mt-7 sm:mt-9 flex flex-wrap items-center justify-center gap-3">
+          <div className="animate-fade-up [animation-delay:580ms] mt-6 sm:mt-9 grid grid-cols-4 sm:flex sm:flex-wrap items-center justify-center gap-1.5 sm:gap-3">
             {PLATFORM_LOGOS.map(({ name, Logo }) => (
               <div
                 key={name}
-                className="flex items-center gap-2 rounded-2xl bg-white/70 backdrop-blur-sm px-3.5 py-1.5 hover:bg-white transition-all"
+                className="flex items-center justify-center gap-1.5 sm:gap-2 rounded-2xl bg-white/80 backdrop-blur-sm px-2 sm:px-3.5 py-2 hover:bg-white transition-all"
               >
                 <Logo className="w-4 h-4" />
-                <span className="text-[13px] text-gray-700 font-medium">
+                <span className="text-[11px] sm:text-[13px] text-gray-700 font-medium">
                   {name}
                 </span>
               </div>
@@ -354,7 +355,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="relative z-[2] flex-1 min-h-10 sm:min-h-12 lg:min-h-16 shrink-0" />
+        <div className="relative z-[2] flex-1 min-h-28 md:min-h-12 lg:min-h-16 shrink-0" />
 
         {/* Soft transition — tall, very gradual fade from hero bg to white */}
         <div
@@ -371,7 +372,7 @@ export default function HomePage() {
         <img
           src="/grass.png"
           alt=""
-          className="pointer-events-none fixed bottom-0 left-0 z-[5] w-full select-none"
+          className="hero-grass pointer-events-none absolute md:fixed bottom-0 left-0 z-[1] md:z-[5] w-full select-none"
           style={{
             opacity: grassOpacity,
             filter: `blur(${grassBlur}px)`,

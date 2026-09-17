@@ -314,8 +314,14 @@ body {
 
 /* Keep content and focused fields clear of the mobile dock and keyboard. */
 @media (max-width: 767px) {
-  body {
+  #site-content:not(:has(footer)) {
     padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  .site-footer > div { padding-bottom: 0; }
+  .site-footer .footer-card {
+    padding-bottom: calc(100px + env(safe-area-inset-bottom, 0px));
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
   }
   html {
     scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
@@ -337,4 +343,30 @@ body {
 }
 @media (prefers-reduced-motion: reduce) {
   .flow-dash { animation: none; }
+}
+
+.cta-landscape { background-position: center 65%; }
+
+@media (max-width: 767px) {
+  .home-hero {
+    background: #b9d8e4;
+  }
+  .home-hero-landscape {
+    background-size: auto 100%;
+    background-position: center bottom;
+    background-repeat: no-repeat;
+  }
+  .home-hero-landscape::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(239,248,250,.25), rgba(245,250,251,.72) 38%, rgba(245,250,251,.7) 65%, transparent 88%);
+  }
+  .home-hero .hero-grass {
+    height: 160px;
+    object-fit: cover;
+    object-position: center bottom;
+  }
+  .home-hero-content > p { max-width: 21rem; }
+  .cta-landscape { background-position: center bottom; }
 }

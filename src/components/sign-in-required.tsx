@@ -1,5 +1,5 @@
 import Link from "next/link"
-import { ArrowRight, ShieldCheck } from "lucide-react"
+import { ArrowRight } from "lucide-react"
 import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
 
@@ -11,14 +11,13 @@ export function SignInRequired({
   return (
     <div className="relative min-h-svh bg-white flex flex-col">
       <NavBar />
-      <main className="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
-        <div className="w-full max-w-md rounded-3xl border border-gray-200 bg-gray-50/60 p-6 text-center sm:p-10">
-          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-orange-50 text-orange-500 ring-1 ring-orange-200">
-            <ShieldCheck size={36} strokeWidth={1.5} aria-hidden="true" />
-          </div>
+      <main className="flex-1 flex items-center justify-center px-4 pb-10 pt-2 sm:py-12">
+        <div className="w-full max-w-lg text-center">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/lost-animation.gif" alt="" width={800} height={600} className="mx-auto block h-auto w-full max-w-xl" />
           <h1 className="text-3xl tracking-tight text-gray-900">Sign in required</h1>
           <p className="mt-3 text-base text-gray-500 leading-relaxed">{message}</p>
-          <div className="mt-7 flex flex-col gap-3">
+          <div className="mx-auto mt-7 flex max-w-sm flex-col sm:flex-row justify-center gap-3">
             <Link href="/signup" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-medium text-white hover:bg-orange-600">
               Create free account <ArrowRight size={18} />
             </Link>

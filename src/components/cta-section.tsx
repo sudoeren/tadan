@@ -60,15 +60,13 @@ export function CtaSection({ bgUrl }: CtaSectionProps) {
   const label = session ? "Open analyzer" : "Start scanning free"
 
   return (
-    <section className="relative bg-white py-16 sm:py-20">
+    <section id="start-scanning" className="relative bg-white py-12 sm:py-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div
-          className="relative rounded-3xl overflow-hidden px-5 py-10 sm:p-16 lg:p-20 text-center"
+          className="cta-landscape relative rounded-3xl overflow-hidden px-6 py-12 sm:p-16 lg:p-20 text-center"
           style={{
             backgroundImage: `url(${bgUrl})`,
             backgroundSize: "cover",
-            backgroundPosition: "center 65%",
-            filter: "contrast(1.08) saturate(1.2)",
           }}
         >
           {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -78,15 +76,16 @@ export function CtaSection({ bgUrl }: CtaSectionProps) {
             className="pointer-events-none absolute left-0 bottom-0 w-[30rem] sm:w-[36rem] lg:w-[42rem] h-[96px] sm:h-[112px] lg:h-[128px] object-cover object-bottom select-none"
           />
 
+          <div aria-hidden="true" className="absolute inset-0 bg-slate-950/65" />
           <div className="relative">
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-normal leading-[1.1] tracking-tight text-white max-w-2xl mx-auto [text-shadow:0_2px_20px_rgba(0,0,0,0.25)]">
+            <h2 className="text-[34px] sm:text-4xl lg:text-5xl font-medium text-balance leading-[1.1] tracking-tight text-white max-w-2xl mx-auto [text-shadow:0_2px_20px_rgba(0,0,0,0.25)]">
               Ready to ship your first safe ad?
             </h2>
 
             <div className="mt-5 sm:mt-6 flex flex-col items-center gap-2">
               <Link
                 href={href}
-                className="group inline-flex items-center justify-center gap-2 bg-white text-gray-900 text-sm font-medium pl-5 pr-1.5 py-1.5 rounded-full hover:bg-gray-100 transition-colors duration-300"
+                className="group inline-flex min-h-12 w-full sm:w-auto items-center justify-center gap-2 bg-white text-gray-900 text-sm font-medium pl-5 pr-1.5 py-1.5 rounded-full hover:bg-gray-100 transition-colors duration-300"
               >
                 <span className="px-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
                   {label}
@@ -96,12 +95,14 @@ export function CtaSection({ bgUrl }: CtaSectionProps) {
                 </span>
               </Link>
 
-              <div className="mt-2 flex items-center gap-3 text-gray-700 text-[12px]">
-                <MetaLogo className="w-4 h-4" />
-                <GoogleLogo className="w-4 h-4" />
-                <TaboolaLogo className="w-4 h-4" />
-                <TikTokLogo className="w-4 h-4" />
-                <span>Meta, Google, Taboola, and TikTok.</span>
+              <div className="mt-4 flex flex-col sm:flex-row items-center gap-3 text-white text-[13px]">
+                <div className="flex items-center gap-3 rounded-full bg-white px-4 py-2.5">
+                  <MetaLogo className="w-4 h-4" />
+                  <GoogleLogo className="w-4 h-4" />
+                  <TaboolaLogo className="w-4 h-4" />
+                  <TikTokLogo className="w-4 h-4" />
+                </div>
+                <span>Meta · Google · Taboola · TikTok</span>
               </div>
             </div>
           </div>
