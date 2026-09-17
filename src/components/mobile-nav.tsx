@@ -91,20 +91,39 @@ export function MobileNav() {
     }
   }, [open])
 
+  const accountItems = isPending ? 1 : session ? 1 : 2
+  const panelItemCount = 3 + (isAdmin ? 1 : 0) + accountItems
+  const frameHeight = panelItemCount * 44 + (panelItemCount - 1) * 6 + 84
+
   if (!mounted) return null
   return createPortal(
     <div ref={root} className={styles.mobile} data-keyboard={keyboardOpen} role={open ? "dialog" : undefined} aria-modal={open ? true : undefined} aria-label={open ? "Navigation menu" : undefined}>
       {open && <button className={styles.scrim} aria-label="Close menu" tabIndex={-1} onClick={() => setOpen(false)} />}
-      <div className={styles.frame} data-open={open} data-admin={isAdmin} />
+      <div
+        className={styles.frame}
+        data-open={open}
+        data-admin={isAdmin}
+        style={
+          open
+            ? {
+                height: `min(${frameHeight}px, calc(100dvh - 28px - env(safe-area-inset-bottom, 0px)))`,
+              }
+            : undefined
+        }
+      />
       <div ref={panel} id="mobile-menu" className={styles.panel} inert={!open} data-open={open}>
         <Link href="/#how-it-works" onClick={() => setOpen(false)}>How it works <ArrowUpRight size={16} /></Link>
-        <Link href="/about" onClick={() => setOpen(false)}>About tadan <ArrowUpRight size={16} /></Link>
+        {destinations.filter(({ href }) => href !== "/").map(({ href, label, icon: Icon }) => (
+          <Link key={href} href={href} onClick={() => setOpen(false)}>
+            {label} <Icon size={16} aria-hidden="true" />
+          </Link>
+        ))}
         {isAdmin && <Link href="/admin" onClick={() => setOpen(false)}>Admin panel <ArrowUpRight size={16} /></Link>}
         {isPending ? <span className={styles.pending}>Loading account…</span> : session ? (
           <button onClick={() => { void signOut(); setOpen(false) }}>Sign out <ArrowUpRight size={16} /></button>
         ) : (
           <>
-            <Link href="/login" onClick={() => setOpen(false)}>Sign in <ArrowUpRight size={16} /></Link>
+            <Link className={styles.signin} href="/login" onClick={() => setOpen(false)}>Sign in <ArrowUpRight size={16} /></Link>
             <Link className={styles.cta} href={ctaHref} onClick={() => setOpen(false)}>Get started <ArrowUpRight size={16} /></Link>
           </>
         )}

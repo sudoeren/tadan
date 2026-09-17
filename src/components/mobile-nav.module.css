@@ -42,6 +42,8 @@
   .panel[data-open="true"] { opacity: 1; visibility: visible; transform: none; }
   .panel a, .panel button { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 10px 14px; border-radius: 22px; font-size: 13px; text-align: left; }
   .panel .cta { background: #f97316; color: white; }
+  .panel .signin { background: #fff; border: 1px solid #e5e7eb; color: #111; font-weight: 500; }
+  .panel .signin:hover { border-color: #f97316; color: #e2620a; }
   .pending { padding: 14px; font-size: 13px; color: #737373; }
   .mobile a:focus-visible, .mobile button:focus-visible { outline: 2px solid #f97316; outline-offset: -3px; }
 }
