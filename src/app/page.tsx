@@ -8,6 +8,7 @@ import {
   ArrowUp,
   ArrowUpRight,
   ArrowRight,
+  ArrowDown,
   Info,
   X,
 } from "lucide-react"
@@ -84,6 +85,21 @@ const PLATFORM_LOGOS = [
   { name: "Taboola", Logo: TaboolaLogo, tint: "#6C2BD9" },
   { name: "TikTok", Logo: TikTokLogo, tint: "#000000" },
 ] as const
+
+function HowItWorksLink() {
+  return (
+    <Link
+      href="#how-it-works"
+      className="group inline-flex items-center gap-2 rounded-full bg-white/60 px-5 py-2.5 text-sm font-medium text-gray-700 ring-1 ring-gray-900/10 backdrop-blur-md transition-all duration-300 hover:bg-white hover:text-orange-600 hover:ring-orange-500/40 hover:shadow-[0_10px_30px_-12px_rgba(249,115,22,0.5)] active:scale-[0.98]"
+    >
+      How it works
+      <span className="relative flex h-4 w-4 items-center justify-center overflow-hidden text-orange-500">
+        <ArrowDown className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-y-4" />
+        <ArrowDown className="absolute h-3.5 w-3.5 -translate-y-4 transition-transform duration-300 group-hover:translate-y-0" />
+      </span>
+    </Link>
+  )
+}
 
 export default function HomePage() {
   const { data: session, isPending } = useSession()
@@ -312,13 +328,7 @@ export default function HomePage() {
                   Open analyzer
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                 </Link>
-                <Link
-                  href="#how-it-works"
-                  className="group bg-white text-gray-700 ring-1 ring-gray-200 text-sm font-medium px-6 py-2.5 rounded-full hover:ring-orange-500 hover:text-orange-500 transition-all inline-flex items-center gap-2"
-                >
-                  How it works
-                  <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </Link>
+                <HowItWorksLink />
               </>
             ) : (
               <>
@@ -329,12 +339,7 @@ export default function HomePage() {
                   Try it free
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
-                <Link
-                  href="#how-it-works"
-                  className="text-gray-700 text-sm font-medium px-6 py-2.5 rounded-full ring-1 ring-gray-300 hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
-                >
-                  How it works
-                </Link>
+                <HowItWorksLink />
               </>
             )}
           </div>
