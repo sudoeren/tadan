@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { Home, ScanLine, History, Menu, X, ArrowUpRight } from "lucide-react"
+import { Home, ScanLine, History, Menu, X, ArrowUpRight, Workflow } from "lucide-react"
 import { useSession, signOut } from "@/lib/auth-client"
 import { hasAuthed } from "@/lib/auth-state"
 import styles from "./mobile-nav.module.css"
@@ -112,7 +112,7 @@ export function MobileNav() {
         }
       />
       <div ref={panel} id="mobile-menu" className={styles.panel} inert={!open} data-open={open}>
-        <Link href="/#how-it-works" onClick={() => setOpen(false)}>How it works <ArrowUpRight size={16} /></Link>
+        <Link href="/#how-it-works" onClick={() => setOpen(false)}>How it works <Workflow size={16} /></Link>
         {destinations.filter(({ href }) => href !== "/").map(({ href, label, icon: Icon }) => (
           <Link key={href} href={href} onClick={() => setOpen(false)}>
             {label} <Icon size={16} aria-hidden="true" />

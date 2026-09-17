@@ -4,7 +4,7 @@ import { useState, useEffect, useSyncExternalStore } from "react"
 import Link from "next/link"
 import { useSession, signOut } from "@/lib/auth-client"
 import { hasAuthed, markHasAuthed } from "@/lib/auth-state"
-import { ArrowUpRight, LayoutDashboard } from "lucide-react"
+import { LayoutDashboard } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { SignInButton } from "@/components/sign-in-button"
 
@@ -87,10 +87,9 @@ export function NavBar({
         <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
           <Link
             href="/analyzer"
-            className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-gray-900 hover:text-gray-900 transition-colors"
+            className="text-[14px] font-medium text-gray-900 hover:text-gray-900 transition-colors"
           >
             Analyzer
-            <ArrowUpRight className="w-[15px] h-[15px] text-gray-900 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </Link>
           <Link
             href="/history"
