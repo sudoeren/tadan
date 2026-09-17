@@ -10,7 +10,6 @@ import {
   Check,
   Eye,
   EyeOff,
-  Shield,
   Wand2,
   X,
 } from "lucide-react"
@@ -20,7 +19,7 @@ import { markHasAuthed } from "@/lib/auth-state"
 import { AuthShell, type AuthMode } from "@/components/auth/auth-shell"
 
 const inputClass =
-  "w-full min-h-[44px] rounded-xl border border-gray-200 bg-white px-3.5 text-[14px] text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15"
+  "w-full min-h-[42px] rounded-xl border border-gray-200 bg-white px-3.5 text-[14px] text-gray-900 placeholder:text-gray-400 outline-none transition focus:border-orange-500 focus:ring-4 focus:ring-orange-500/15"
 
 function safeNext(raw: string | null): string {
   if (!raw || !raw.startsWith("/") || raw.startsWith("//")) return "/analyzer"
@@ -194,22 +193,22 @@ function ErrorNote({ children }: { children: React.ReactNode }) {
 
 function LegalNote() {
   return (
-    <p className="pt-3 text-center text-[11px] leading-relaxed text-gray-500">
-      <Shield className="mr-1 inline h-3 w-3 -translate-y-px text-orange-500" />
-      Protected by Better Auth ·{" "}
+    <p className="pt-2 text-center text-[11px] leading-relaxed text-gray-500">
+      By continuing, you agree to our{" "}
       <Link
         href="/terms"
         className="font-medium text-gray-700 underline underline-offset-2 transition-colors hover:text-orange-600"
       >
-        Terms
+        Terms of Service
       </Link>{" "}
-      ·{" "}
+      and{" "}
       <Link
         href="/privacy"
         className="font-medium text-gray-700 underline underline-offset-2 transition-colors hover:text-orange-600"
       >
-        Privacy
+        Privacy Policy
       </Link>
+      .
     </p>
   )
 }
@@ -427,7 +426,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
   }
 
   const switchToRegister = (
-    <p className="mt-5 text-center text-[13px] text-gray-500">
+    <p className="mt-4 text-center text-[13px] text-gray-500">
       Don&apos;t have an account?{" "}
       <Link
         href={`/signup?next=${encodeURIComponent(next)}`}
@@ -439,7 +438,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
   )
 
   const switchToLogin = (
-    <p className="mt-5 text-center text-[13px] text-gray-500">
+    <p className="mt-4 text-center text-[13px] text-gray-500">
       Already have an account?{" "}
       <Link
         href={`/login?next=${encodeURIComponent(next)}`}
@@ -451,7 +450,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
   )
 
   const backToLogin = (
-    <p className="mt-5 text-center text-[13px] text-gray-500">
+    <p className="mt-4 text-center text-[13px] text-gray-500">
       <Link
         href="/login"
         className="inline-flex items-center gap-1.5 font-medium text-orange-600 underline underline-offset-2 transition-colors hover:text-orange-700"
@@ -470,10 +469,10 @@ function AuthForm({ mode }: { mode: AuthMode }) {
           <span className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-full border border-gray-200 text-orange-500">
             <Check className="h-6 w-6" strokeWidth={2.5} />
           </span>
-          <h1 className="text-[23px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
+          <h1 className="text-[22px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
             Check your email
           </h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-gray-500">
+          <p className="mt-1.5 text-[14px] leading-relaxed text-gray-500">
             We sent a 6-digit code to{" "}
             <span className="font-medium text-gray-900">{email}</span>.
           </p>
@@ -554,7 +553,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
           </button>
         </form>
 
-        <p className="mt-5 text-center text-[13px] text-gray-500">
+        <p className="mt-4 text-center text-[13px] text-gray-500">
           Didn&apos;t get the code?{" "}
           <button
             type="button"
@@ -592,10 +591,10 @@ function AuthForm({ mode }: { mode: AuthMode }) {
           <span className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-full border border-gray-200 text-emerald-500">
             <Check className="h-6 w-6" strokeWidth={3} />
           </span>
-          <h1 className="text-[23px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
+          <h1 className="text-[22px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
             Check your inbox
           </h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-gray-500">
+          <p className="mt-1.5 text-[14px] leading-relaxed text-gray-500">
             If an account exists for{" "}
             <span className="font-medium text-gray-900">{email}</span>, we sent
             a password reset link.
@@ -604,7 +603,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
         <div className="mt-8">
           <Link
             href="/login"
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 text-sm font-semibold text-gray-800 transition-colors hover:border-orange-400 hover:text-orange-600"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 text-sm font-semibold text-gray-800 transition-colors hover:border-orange-400 hover:text-orange-600"
           >
             Back to sign in
             <ArrowRight className="h-4 w-4" />
@@ -623,17 +622,17 @@ function AuthForm({ mode }: { mode: AuthMode }) {
           <span className="mx-auto mb-5 grid h-12 w-12 place-items-center rounded-full border border-gray-200 text-emerald-500">
             <Check className="h-6 w-6" strokeWidth={3} />
           </span>
-          <h1 className="text-[23px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
+          <h1 className="text-[22px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
             Password updated
           </h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-gray-500">
+          <p className="mt-1.5 text-[14px] leading-relaxed text-gray-500">
             Your password has been reset. Sign in with your new password.
           </p>
         </div>
         <div className="mt-8">
           <Link
             href="/login"
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
           >
             Sign in
             <ArrowRight className="h-4 w-4" />
@@ -649,10 +648,10 @@ function AuthForm({ mode }: { mode: AuthMode }) {
     return (
       <>
         <div className="text-center">
-          <h1 className="text-[23px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
+          <h1 className="text-[22px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
             Invalid reset link
           </h1>
-          <p className="mt-2 text-[14px] leading-relaxed text-gray-500">
+          <p className="mt-1.5 text-[14px] leading-relaxed text-gray-500">
             This password reset link is missing a token or has expired. Request
             a new one and try again.
           </p>
@@ -660,7 +659,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
         <div className="mt-8">
           <Link
             href="/forgot-password"
-            className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+            className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
           >
             Request a new link
             <ArrowRight className="h-4 w-4" />
@@ -698,10 +697,10 @@ function AuthForm({ mode }: { mode: AuthMode }) {
   return (
     <>
       <div className="text-center">
-        <h1 className="text-[23px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
+        <h1 className="text-[22px] font-normal leading-tight tracking-[-0.85px] text-gray-900">
           {intro.title}
         </h1>
-        <p className="mt-2 text-[14px] leading-relaxed text-gray-500">
+        <p className="mt-1.5 text-[14px] leading-relaxed text-gray-500">
           {intro.description}
         </p>
       </div>
@@ -716,7 +715,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
                 ? handleForgot
                 : handleReset
         }
-        className="mt-5 grid gap-2"
+        className="mt-5 grid gap-1.5"
       >
         {mode === "register" && (
           <label

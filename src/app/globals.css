@@ -380,14 +380,9 @@ body {
   .cta-landscape { background-position: center bottom; }
 }
 
-/* Auth screens: the register view mirrors the form and artwork panels. */
+/* Auth screens: a single centred card that animates on each mode change. */
 .auth-page {
   overflow-x: hidden;
-}
-
-.auth-form-panel,
-.auth-art {
-  transition: transform 750ms cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 @keyframes auth-content-in {
@@ -405,23 +400,7 @@ body {
   animation: auth-content-in 450ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-.auth-art-copy {
-  transition:
-    opacity 550ms ease,
-    transform 750ms cubic-bezier(0.76, 0, 0.24, 1);
-}
-
-@media (min-width: 768px) {
-  .auth-register .auth-form-panel { transform: translateX(100%); }
-  .auth-register .auth-art { transform: translateX(-100%); }
-}
-
 @media (prefers-reduced-motion: reduce) {
-  .auth-form-panel,
-  .auth-art,
-  .auth-art-copy {
-    transition: none;
-  }
   .auth-content-in {
     animation: none;
   }
