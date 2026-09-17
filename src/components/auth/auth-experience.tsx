@@ -11,7 +11,7 @@ import {
   Eye,
   EyeOff,
   Shield,
-  Sparkles,
+  Wand2,
   X,
 } from "lucide-react"
 
@@ -85,6 +85,7 @@ function PasswordInput({
   autoComplete,
   show,
   onToggle,
+  onGenerate,
   invalid,
 }: {
   id: string
@@ -94,6 +95,7 @@ function PasswordInput({
   autoComplete: string
   show: boolean
   onToggle: () => void
+  onGenerate?: () => void
   invalid?: boolean
 }) {
   return (
@@ -105,19 +107,30 @@ function PasswordInput({
         placeholder={placeholder}
         minLength={8}
         maxLength={128}
-        className={`${inputClass} pr-12 ${
+        className={`${inputClass} ${onGenerate ? "pr-[84px]" : "pr-12"} ${
           invalid ? "border-red-300 focus:border-red-500 focus:ring-red-500/15" : ""
         }`}
         value={value}
         onChange={(e) => onChange(e.target.value)}
         required
       />
+      {onGenerate && (
+        <button
+          type="button"
+          onClick={onGenerate}
+          aria-label="Generate a strong password"
+          title="Generate a strong password"
+          className="absolute right-[42px] top-1/2 grid h-[38px] w-[38px] -translate-y-1/2 place-items-center rounded-lg text-orange-500 transition-colors hover:bg-orange-50"
+        >
+          <Wand2 className="h-4 w-4" />
+        </button>
+      )}
       <button
         type="button"
         onClick={onToggle}
         aria-label={show ? "Hide password" : "Show password"}
         aria-pressed={show}
-        className="absolute right-1 top-1/2 grid h-[42px] w-[42px] -translate-y-1/2 place-items-center rounded-lg text-gray-400 transition-colors hover:text-gray-700"
+        className="absolute right-1 top-1/2 grid h-[38px] w-[38px] -translate-y-1/2 place-items-center rounded-lg text-gray-400 transition-colors hover:text-gray-700"
       >
         {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
       </button>
@@ -765,15 +778,6 @@ function AuthForm({ mode }: { mode: AuthMode }) {
                 >
                   Forgot password?
                 </Link>
-              ) : mode === "register" ? (
-                <button
-                  type="button"
-                  onClick={handleGenerate}
-                  className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[11px] font-semibold text-orange-600 ring-1 ring-orange-300 transition-colors hover:bg-orange-50 hover:text-orange-700"
-                >
-                  <Sparkles className="h-3 w-3" />
-                  Generate password for me
-                </button>
               ) : null}
             </div>
             <PasswordInput
@@ -788,6 +792,7 @@ function AuthForm({ mode }: { mode: AuthMode }) {
               autoComplete={mode === "login" ? "current-password" : "new-password"}
               show={showPassword}
               onToggle={() => setShowPassword((v) => !v)}
+              onGenerate={mode === "register" ? handleGenerate : undefined}
             />
             {mode === "register" && <StrengthMeter strength={strength} />}
           </div>
