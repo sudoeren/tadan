@@ -23,14 +23,16 @@
   .tabs { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); height: 100%; }
   .pill {
     position: absolute; inset: 0 auto 0 0; width: 33.333333%; border-radius: 24px;
-    background: linear-gradient(180deg, rgba(255,255,255,.92), rgba(255,255,255,.6));
-    box-shadow: inset 0 0 0 .5px rgba(255,255,255,.9), inset 0 1px 0 #fff, 0 2px 7px rgba(0,0,0,.09);
+    background: linear-gradient(180deg, rgba(249,115,22,.17), rgba(249,115,22,.06));
+    box-shadow: inset 0 0 0 1px rgba(249,115,22,.28), inset 0 1px 0 rgba(255,255,255,.6), 0 2px 8px rgba(249,115,22,.15);
     transition: transform .42s cubic-bezier(.22,1,.36,1), opacity .2s;
     pointer-events: none;
   }
-  .tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; border-radius: 24px; font-size: 10px; line-height: 1.2; font-weight: 500; color: #737373; }
-  .tabs a[aria-current] { color: #111; }
+  .tabs a { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px; min-width: 0; border-radius: 24px; font-size: 10px; line-height: 1.2; font-weight: 500; color: #737373; transition: color .18s ease; }
+  .tabs a[aria-current] { color: #e2620a; font-weight: 600; }
+  .tabs a[aria-current] svg { filter: drop-shadow(0 1px 3px rgba(249,115,22,.4)); }
   .toggle { right: calc(14px + env(safe-area-inset-right, 0px)); z-index: 84; width: 60px; display: grid; place-items: center; color: #111; }
+  .toggle[aria-expanded="true"] { background: #f97316; border-color: #f97316; color: #fff; box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 12px 28px -10px rgba(249,115,22,.65); }
   .frame { z-index: 82; pointer-events: none; transition: height .42s cubic-bezier(.22,1,.36,1); }
   .frame[data-open="true"] { height: min(246px, calc(100dvh - 28px - env(safe-area-inset-bottom))); }
   .frame[data-open="true"][data-admin="true"] { height: min(296px, calc(100dvh - 28px - env(safe-area-inset-bottom))); }
