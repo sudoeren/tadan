@@ -1,61 +1,33 @@
-"use client"
-
 import Link from "next/link"
-import { ArrowRight } from "lucide-react"
+import { ArrowRight, ShieldCheck } from "lucide-react"
 import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
 
-interface SignInRequiredProps {
-  message?: string
-}
+interface SignInRequiredProps { message?: string }
 
 export function SignInRequired({
   message = "Create a free account to keep scanning ads and landing pages. No credit card required.",
 }: SignInRequiredProps) {
   return (
-    <div className="relative z-10 min-h-screen bg-white flex flex-col">
+    <div className="relative min-h-svh bg-white flex flex-col">
       <NavBar />
-
-      <section className="flex-1 flex items-center justify-center px-5 py-12">
-        <div className="container mx-auto">
-          <div className="flex justify-center">
-            <div className="w-full sm:w-10/12 md:w-8/12 text-center">
-              <div
-                className="bg-[url(https://cdn.dribbble.com/users/285475/screenshots/2083086/dribbble_1.gif)] h-[250px] sm:h-[350px] md:h-[400px] bg-center bg-no-repeat bg-contain"
-                aria-hidden="true"
-              />
-
-              <h3 className="text-2xl text-gray-900 sm:text-3xl font-bold mb-3 tracking-tight">
-                Sign in required
-              </h3>
-              <p className="mb-6 text-gray-600 sm:mb-5 text-[15px] max-w-md mx-auto leading-relaxed">
-                {message}
-              </p>
-
-              <div className="flex items-center justify-center gap-3 flex-wrap">
-                <Link
-                  href="/signup"
-                  className="group inline-flex items-center gap-2 bg-orange-500 text-white text-sm font-semibold pl-5 pr-1.5 py-1.5 rounded-full hover:bg-orange-600 hover:shadow-lg hover:shadow-orange-500/30 active:scale-[0.98] transition-all duration-300"
-                >
-                  <span className="px-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
-                    Create free account
-                  </span>
-                  <span className="w-7 h-7 rounded-full bg-white/20 inline-flex items-center justify-center transition-transform duration-300 group-hover:rotate-45">
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </span>
-                </Link>
-                <Link
-                  href="/login"
-                  className="text-gray-700 text-sm font-medium px-5 py-2.5 rounded-full ring-1 ring-gray-300 hover:bg-gray-100 transition-colors inline-flex items-center gap-2"
-                >
-                  Sign in
-                </Link>
-              </div>
-            </div>
+      <main className="flex-1 flex items-center justify-center px-4 py-10 sm:py-16">
+        <div className="w-full max-w-md rounded-3xl border border-gray-200 bg-gray-50/60 p-6 text-center sm:p-10">
+          <div className="mx-auto mb-6 flex h-20 w-20 items-center justify-center rounded-3xl bg-orange-50 text-orange-500 ring-1 ring-orange-200">
+            <ShieldCheck size={36} strokeWidth={1.5} aria-hidden="true" />
+          </div>
+          <h1 className="text-3xl tracking-tight text-gray-900">Sign in required</h1>
+          <p className="mt-3 text-base text-gray-500 leading-relaxed">{message}</p>
+          <div className="mt-7 flex flex-col gap-3">
+            <Link href="/signup" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-orange-500 px-5 py-3 text-sm font-medium text-white hover:bg-orange-600">
+              Create free account <ArrowRight size={18} />
+            </Link>
+            <Link href="/login" className="inline-flex min-h-12 items-center justify-center rounded-full border border-gray-300 bg-white px-5 py-3 text-sm font-medium text-gray-700 hover:bg-gray-100">
+              Sign in
+            </Link>
           </div>
         </div>
-      </section>
-
+      </main>
       <Footer />
     </div>
   )

@@ -149,7 +149,7 @@ export default function HistoryPage() {
   }
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-svh">
       <NavBar variant="transparent" />
 
       {/* HERO — compact */}
@@ -172,7 +172,7 @@ export default function HistoryPage() {
       </section>
 
       {/* CONTENT CARD */}
-      <div className="relative z-[2] px-5 sm:px-8 pb-16">
+      <div className="relative z-[2] px-4 sm:px-8 pb-16">
         <div className="max-w-3xl mx-auto">
           <div className="animate-fade-up [animation-delay:340ms] rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.10)] p-5 sm:p-7">
             {loading ? (
@@ -208,11 +208,11 @@ export default function HistoryPage() {
               <>
                 {selectionMode ? (
                   <div className="flex items-center justify-between gap-3 mb-4 flex-wrap p-3 rounded-2xl bg-orange-50 ring-1 ring-orange-200/60">
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <button
                         type="button"
                         onClick={toggleSelectAll}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-gray-700 hover:text-gray-900"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-semibold text-gray-700 hover:text-gray-900"
                       >
                         {allSelected ? (
                           <CheckSquare className="w-4 h-4 text-orange-500" />
@@ -230,7 +230,7 @@ export default function HistoryPage() {
                         type="button"
                         onClick={exitSelection}
                         disabled={deleting}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-gray-500 hover:text-gray-900 px-3 py-1.5 rounded-full disabled:opacity-50"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-gray-500 hover:text-gray-900 px-3 py-1.5 rounded-full disabled:opacity-50"
                       >
                         <X className="w-3.5 h-3.5" />
                         Cancel
@@ -239,7 +239,7 @@ export default function HistoryPage() {
                         type="button"
                         onClick={handleDelete}
                         disabled={selectedIds.size === 0 || deleting}
-                        className="inline-flex items-center gap-1.5 text-[13px] font-medium text-white bg-red-500 hover:bg-red-600 disabled:opacity-40 disabled:hover:bg-red-500 px-3 py-1.5 rounded-full transition-colors"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[13px] font-medium text-white bg-red-500 hover:bg-red-600 disabled:opacity-40 disabled:hover:bg-red-500 px-3 py-1.5 rounded-full transition-colors"
                       >
                         {deleting ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -252,7 +252,7 @@ export default function HistoryPage() {
                   </div>
                 ) : (
                   <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-                    <div className="inline-flex items-center gap-1 bg-gray-200/80 rounded-full p-1">
+                    <div className="grid w-full grid-cols-3 sm:w-auto sm:inline-flex items-center gap-1 bg-gray-100 rounded-2xl sm:rounded-full p-1">
                       {[
                         {
                           value: "all",
@@ -271,7 +271,7 @@ export default function HistoryPage() {
                             onClick={() =>
                               setFilter(opt.value as "all" | "flagged" | "clean")
                             }
-                            className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] font-medium rounded-full transition-all ${
+                            className={`inline-flex min-h-11 justify-center items-center gap-1 px-2 sm:px-3.5 py-2 text-[12px] sm:text-[13px] font-medium rounded-full transition-all ${
                               active
                                 ? "bg-orange-500 text-white shadow-sm"
                                 : "text-gray-500 hover:text-gray-800"
@@ -283,14 +283,14 @@ export default function HistoryPage() {
                         )
                       })}
                     </div>
-                    <div className="flex items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-3">
                       <span className="text-[12px] text-gray-400">
                         Showing {visibleFiltered.length} of {records.length}
                       </span>
                       <button
                         type="button"
                         onClick={() => setSelectionMode(true)}
-                        className="inline-flex items-center gap-1.5 text-[12px] font-medium text-gray-500 hover:text-gray-900 px-2.5 py-1.5 rounded-full transition-colors"
+                        className="inline-flex min-h-11 items-center gap-1.5 text-[12px] font-medium text-gray-500 hover:text-gray-900 px-2.5 py-1.5 rounded-full transition-colors"
                       >
                         <CheckSquare className="w-3.5 h-3.5" />
                         Select
@@ -315,7 +315,10 @@ export default function HistoryPage() {
                         }}
                       >
                         {selectionMode ? (
-                          <div
+                          <button
+                            type="button"
+                            aria-pressed={isSelected}
+                            aria-label={`Select scan: ${r.sourceUrl || r.rawContent.slice(0, 80)}`}
                             onClick={() => toggleSelect(r.id)}
                             className={`block w-full text-left rounded-2xl ring-1 p-4 sm:p-5 transition-all cursor-pointer bg-white/70 ${
                               isSelected
@@ -324,7 +327,7 @@ export default function HistoryPage() {
                             }`}
                           >
                             <RecordContent r={r} score={score} isSelected={isSelected} selectionMode />
-                          </div>
+                          </button>
                         ) : (
                           <Link
                             href={`/analyzer?scan=${r.id}`}
@@ -358,7 +361,7 @@ function RecordContent({
   selectionMode: boolean
 }) {
   return (
-    <div className="flex items-start gap-3 sm:gap-4">
+    <div className="flex items-start gap-2 sm:gap-4">
       {selectionMode && (
         <div className="shrink-0 mt-0.5">
           {isSelected ? (

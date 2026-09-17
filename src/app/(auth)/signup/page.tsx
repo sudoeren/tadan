@@ -219,27 +219,27 @@ export default function SignUpPage() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative min-h-svh flex flex-col">
       <NavBar variant="transparent" />
 
-      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-5 py-10 sm:py-14">
+      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-8 sm:px-5 sm:py-28">
         <div className="w-full max-w-lg">
           <Link
             href="/"
-            className="animate-fade-down inline-flex items-center gap-2 text-orange-500 mb-5 mx-auto w-fit"
+            className="animate-fade-down hidden sm:flex items-center gap-2 text-orange-500 mb-5 mx-auto w-fit"
           >
             <Logo className="w-6 h-6" />
             <span className="text-xl font-semibold tracking-tight">tadan</span>
           </Link>
 
-          <div className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-6 sm:p-8">
+          <div className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-5 sm:p-8">
             {step === "form" ? (
               <>
                 <div className="mb-5">
                   <h1 className="text-3xl sm:text-[34px] font-normal leading-[1.1] tracking-tight text-gray-900">
                     Create your account.
                   </h1>
-                  <p className="text-gray-500 text-sm mt-2 leading-relaxed">
+                  <p className="text-gray-500 text-sm mt-2 leading-relaxed break-words">
                     50 free scans a month. Scan copy, get a verdict, ship safe.
                   </p>
                 </div>
@@ -274,7 +274,7 @@ export default function SignUpPage() {
                     </label>
                     <input
                       id="email"
-                      type="email"
+                      type="email" autoComplete="email" autoCapitalize="none" spellCheck={false}
                       placeholder="you@company.com"
                       className={inputClass}
                       value={email}
@@ -294,7 +294,7 @@ export default function SignUpPage() {
                       <button
                         type="button"
                         onClick={handleGenerate}
-                        className="inline-flex items-center rounded-full bg-white ring-1 ring-orange-300 hover:ring-orange-500 hover:bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-600 hover:text-orange-700 transition-all"
+                        className="inline-flex items-center min-h-11 rounded-full bg-white ring-1 ring-orange-300 hover:ring-orange-500 hover:bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-600 hover:text-orange-700 transition-all"
                       >
                         Generate password for me
                       </button>
@@ -313,7 +313,7 @@ export default function SignUpPage() {
                       <button
                         type="button"
                         onClick={() => setShowPassword(!showPassword)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1 transition-colors"
+                        className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-gray-400 hover:text-gray-700 transition-colors"
                         aria-label={
                           showPassword ? "Hide password" : "Show password"
                         }
@@ -473,7 +473,7 @@ export default function SignUpPage() {
                     setCode("")
                     setError("")
                   }}
-                  className="inline-flex items-center gap-1.5 text-[12px] text-gray-500 hover:text-gray-900 transition-colors mb-4"
+                  className="inline-flex min-h-11 items-center gap-1.5 text-[12px] text-gray-500 hover:text-gray-900 transition-colors mb-4"
                 >
                   <ArrowLeft className="w-3 h-3" />
                   Back to edit
@@ -483,7 +483,7 @@ export default function SignUpPage() {
                   <h1 className="text-3xl sm:text-[34px] font-normal leading-[1.1] tracking-tight text-gray-900">
                     Check your email
                   </h1>
-                  <p className="text-gray-500 text-sm mt-2 leading-relaxed">
+                  <p className="text-gray-500 text-sm mt-2 leading-relaxed break-words">
                     We sent a code to{" "}
                     <span className="font-semibold text-gray-900">
                       {email}
@@ -499,7 +499,7 @@ export default function SignUpPage() {
                 >
                   <fieldset className="border-0 p-0 m-0">
                     <legend className="sr-only">6-digit verification code</legend>
-                    <div className="flex gap-2.5 justify-center">
+                    <div className="grid grid-cols-6 gap-1.5 sm:gap-2.5">
                       {Array.from({ length: 6 }).map((_, i) => (
                         <input
                           key={i}
@@ -508,9 +508,10 @@ export default function SignUpPage() {
                           }}
                           type="text"
                           inputMode="numeric"
-                          autoComplete="off"
+                          autoComplete={i === 0 ? "one-time-code" : "off"}
+                          aria-label={`Digit ${i + 1}`}
                           maxLength={1}
-                          className="w-12 sm:w-14 h-14 sm:h-16 text-center text-2xl font-bold rounded-2xl border border-gray-300 bg-white/90 text-gray-900 outline-none transition-all focus:border-gray-900 focus:ring-4 focus:ring-gray-900/10"
+                          className="min-w-0 w-full h-12 sm:h-16 text-center text-2xl font-bold rounded-2xl border border-gray-300 bg-white/90 text-gray-900 outline-none transition-all focus:border-gray-900 focus:ring-4 focus:ring-gray-900/10"
                           value={code[i] ?? ""}
                           onChange={(e) => {
                             const digit = e.target.value
@@ -580,7 +581,7 @@ export default function SignUpPage() {
                     type="button"
                     onClick={handleResend}
                     disabled={resendCooldown > 0 || loading}
-                    className="text-orange-600 hover:text-orange-700 font-semibold disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
+                    className="min-h-11 px-2 text-orange-600 hover:text-orange-700 font-semibold disabled:text-gray-400 disabled:cursor-not-allowed transition-colors"
                   >
                     {resendCooldown > 0
                       ? `Resend in ${resendCooldown}s`

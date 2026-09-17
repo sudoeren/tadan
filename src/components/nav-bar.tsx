@@ -4,7 +4,7 @@ import { useState, useEffect, useSyncExternalStore } from "react"
 import Link from "next/link"
 import { useSession, signOut } from "@/lib/auth-client"
 import { hasAuthed, markHasAuthed } from "@/lib/auth-state"
-import { ArrowUpRight, LayoutDashboard, Menu, X } from "lucide-react"
+import { ArrowUpRight, LayoutDashboard } from "lucide-react"
 import { Logo } from "@/components/logo"
 
 const SCROLL_THRESHOLD = 8
@@ -18,7 +18,6 @@ export function NavBar({
   variant?: "default" | "transparent"
 }) {
   const { data: session, isPending } = useSession()
-  const [open, setOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const hasAuthedBefore = useSyncExternalStore(
     subscribeNoop,
@@ -84,7 +83,7 @@ export function NavBar({
           </span>
         </Link>
 
-        <nav className="hidden md:flex items-center gap-7">
+        <nav aria-label="Main navigation" className="hidden md:flex items-center gap-7">
           <Link
             href="/analyzer"
             className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-gray-900 hover:text-gray-900 transition-colors"
@@ -106,7 +105,7 @@ export function NavBar({
           </Link>
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3">
           {isPending ? (
             <div className="h-9 w-20 animate-pulse rounded-full bg-gray-100" />
           ) : session ? (
@@ -135,52 +134,8 @@ export function NavBar({
               Get started
             </Link>
           )}
-          <button
-            onClick={() => setOpen(!open)}
-            className="md:hidden w-9 h-9 rounded-full inline-flex items-center justify-center text-orange-500 hover:bg-orange-500/10 transition-colors"
-            aria-label="Toggle menu"
-          >
-            {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
         </div>
       </div>
-
-      {open && (
-        <div className="md:hidden absolute left-4 right-4 top-full rounded-2xl bg-white/90 backdrop-blur-xl ring-1 ring-gray-200 px-5 py-3 mt-2 animate-fade-up shadow-xl shadow-black/[0.04]">
-          <Link
-            href="/analyzer"
-            className="block text-[15px] text-gray-700 hover:text-gray-900 py-3 border-b border-gray-200"
-            onClick={() => setOpen(false)}
-          >
-            Analyzer
-          </Link>
-          <Link
-            href="/history"
-            className="block text-[15px] text-gray-700 hover:text-gray-900 py-3 border-b border-gray-200"
-            onClick={() => setOpen(false)}
-          >
-            History
-          </Link>
-          <Link
-            href="/#how-it-works"
-            className="block text-[15px] text-gray-700 hover:text-gray-900 py-3 border-b border-gray-200"
-            onClick={() => setOpen(false)}
-          >
-            How it works
-          </Link>
-          {session ? (
-            <button
-              onClick={() => {
-                signOut()
-                setOpen(false)
-              }}
-              className="block w-full text-left text-[15px] text-gray-700 hover:text-gray-900 py-3 border-t border-gray-200 mt-2"
-            >
-              Sign out
-            </button>
-          ) : null}
-        </div>
-      )}
     </header>
   )
 }

@@ -268,7 +268,7 @@ function AnalyzerPageInner() {
   }
 
   return (
-    <div className="relative min-h-screen">
+    <div className="relative min-h-svh">
       <NavBar variant="transparent" />
 
       <section className="relative z-[2] flex flex-col items-center text-center px-5 pt-24 sm:pt-32 pb-6 sm:pb-8">
@@ -289,7 +289,7 @@ function AnalyzerPageInner() {
         </p>
       </section>
 
-      <div className="relative z-[2] px-5 sm:px-8 pb-20">
+      <div className="relative z-[2] px-4 sm:px-8 pb-20">
         <div className="max-w-3xl mx-auto">
           <div
             key={view}

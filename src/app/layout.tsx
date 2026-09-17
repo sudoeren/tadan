@@ -1,6 +1,7 @@
-import type { Metadata } from "next"
+import type { Metadata, Viewport } from "next"
 import { Geist_Mono } from "next/font/google"
 import Script from "next/script"
+import { MobileNav } from "@/components/mobile-nav"
 import { BackgroundLayer } from "@/components/background-layer"
 import "./globals.css"
 
@@ -8,6 +9,12 @@ const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
   subsets: ["latin"],
 })
+
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+}
 
 export const metadata: Metadata = {
   title: "tadan - Ad Compliance AI",
@@ -37,7 +44,8 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen flex flex-col text-foreground relative isolate">
         <BackgroundLayer />
-        {children}
+        <div id="site-content" className="relative min-w-0 flex-1">{children}</div>
+        <MobileNav />
         <Script
           src={UMAMI_SRC}
           data-website-id={UMAMI_WEBSITE_ID}

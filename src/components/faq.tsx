@@ -50,7 +50,7 @@ const ITEMS = [
   },
   {
     q: "Do you have a mobile app?",
-    a: "Not yet. tadan is currently desktop only while we polish the small-screen experience. Mobile support is on the near-term roadmap. In the meantime, mobile visitors see a coming-soon page rather than a broken layout.",
+    a: "Yes. You can scan ad copy and landing pages, review results, and access your scan history on your phone, tablet, or desktop.",
   },
 ]
 

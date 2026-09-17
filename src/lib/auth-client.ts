@@ -1,3 +1,4 @@
+import { useSyncExternalStore } from "react"
 import { createAuthClient } from "better-auth/react"
 import {
   emailOTPClient,
@@ -13,4 +14,16 @@ export const authClient = createAuthClient({
   plugins: [emailOTPClient(), customSessionClient<typeof auth>()],
 })
 
-export const { signIn, signUp, signOut, useSession } = authClient
+export const { signIn, signUp, signOut } = authClient
+
+const subscribeHydration = () => () => {}
+const clientSnapshot = () => true
+const serverSnapshot = () => false
+
+// The persistent mobile navigation can resolve the shared session before a
+// streamed page hydrates. Keep that page's first render identical to its SSR.
+export function useSession() {
+  const session = authClient.useSession()
+  const hydrated = useSyncExternalStore(subscribeHydration, clientSnapshot, serverSnapshot)
+  return hydrated ? session : { ...session, data: null, isPending: true, error: null }
+}

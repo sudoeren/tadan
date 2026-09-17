@@ -34,14 +34,14 @@ export default function StepsSection() {
   return (
     <div id="how-it-works" className="relative z-[2] px-5 sm:px-8 pb-12 sm:pb-16 scroll-mt-20">
       <div className="max-w-6xl mx-auto">
-        <div className="rounded-3xl bg-white/85 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.10)] p-6 sm:p-9">
+        <div className="rounded-3xl bg-white/85 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.10)] p-3 sm:p-9">
           <div className="flex flex-col lg:flex-row items-stretch gap-4 lg:gap-0">
             {STEPS.map((step, i) => {
               const Icon = step.icon
               return (
                 <Fragment key={step.n}>
                   <div
-                    className="animate-fade-up relative flex-1 rounded-2xl bg-white ring-1 ring-gray-200 p-5 hover:ring-gray-300 transition-all"
+                    className="animate-fade-up relative min-w-0 flex-1 rounded-2xl bg-white ring-1 ring-gray-200 p-5 hover:ring-gray-300 transition-all"
                     style={{ animationDelay: `${i * 120}ms` }}
                   >
                     <div className="flex items-center justify-between mb-4">

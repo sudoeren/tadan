@@ -16,10 +16,10 @@ export default function InputModesSection() {
           </p>
         </div>
 
-        <div className="rounded-3xl bg-white/85 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.10)] p-6 sm:p-8">
+        <div className="rounded-3xl bg-white/85 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.10)] p-3 sm:p-8">
           <div className="flex flex-col lg:flex-row items-stretch gap-4 lg:gap-0">
             <div
-              className="animate-fade-up flex-1 rounded-2xl bg-white ring-1 ring-gray-200 p-6 hover:ring-orange-300 transition-all"
+              className="animate-fade-up min-w-0 flex-1 rounded-2xl bg-white ring-1 ring-gray-200 p-4 sm:p-6 hover:ring-orange-300 transition-all"
             >
               <div className="flex items-center justify-between mb-4">
                 <FileText
@@ -35,7 +35,7 @@ export default function InputModesSection() {
                 Paste your headline, body, and CTA. We score it against
                 every platform policy in seconds.
               </p>
-              <div className="rounded-xl bg-orange-50/60 ring-1 ring-orange-200/50 p-3 font-mono text-[12px] text-gray-700 leading-relaxed">
+              <div className="rounded-xl bg-orange-50/60 ring-1 ring-orange-200/50 p-3 break-words font-mono text-[12px] text-gray-700 leading-relaxed">
                 &ldquo;Guaranteed $500/day with this one weird trick&hellip;&rdquo;
               </div>
             </div>
@@ -98,7 +98,7 @@ export default function InputModesSection() {
             </div>
 
             <div
-              className="animate-fade-up [animation-delay:120ms] flex-1 rounded-2xl bg-white ring-1 ring-gray-200 p-6 hover:ring-orange-300 transition-all"
+              className="animate-fade-up [animation-delay:120ms] min-w-0 flex-1 rounded-2xl bg-white ring-1 ring-gray-200 p-4 sm:p-6 hover:ring-orange-300 transition-all"
             >
               <div className="flex items-center justify-between mb-4">
                 <Link2
@@ -114,7 +114,7 @@ export default function InputModesSection() {
                 Drop a URL. We scrape the page, parse the content, and flag
                 bait-and-switch patterns automatically.
               </p>
-              <div className="rounded-xl bg-orange-50/60 ring-1 ring-orange-200/50 px-3 py-2.5 font-mono text-[12px] text-gray-700 flex items-center gap-2">
+              <div className="rounded-xl bg-orange-50/60 ring-1 ring-orange-200/50 px-3 py-2.5 break-words font-mono text-[12px] text-gray-700 flex items-center gap-2">
                 <Globe className="w-3.5 h-3.5 text-orange-500" />
                 https://example.com/offer
               </div>

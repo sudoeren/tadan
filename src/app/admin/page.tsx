@@ -51,7 +51,7 @@ export default function AdminStatsPage() {
   )
 
   return (
-    <div className="relative z-[2] px-5 sm:px-8 pb-16">
+    <div className="relative z-[2] px-4 sm:px-8 pb-16">
       <div className="max-w-5xl mx-auto space-y-6">
         <header className="animate-fade-up">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/30 backdrop-blur-xl ring-1 ring-white/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),0_4px_20px_rgba(0,0,0,0.04)] px-3.5 py-1.5 mb-3">
@@ -74,7 +74,7 @@ export default function AdminStatsPage() {
           </div>
         )}
 
-        <div className="grid grid-cols-3 gap-4 animate-fade-up [animation-delay:80ms]">
+        <div className="grid grid-cols-1 min-[400px]:grid-cols-2 sm:grid-cols-3 gap-3 animate-fade-up [animation-delay:80ms]">
           <StatCard
             label="Total users"
             value={stats?.totals.users ?? 0}

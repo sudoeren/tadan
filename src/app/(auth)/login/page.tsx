@@ -35,25 +35,25 @@ export default function LoginPage() {
     "w-full rounded-2xl border border-gray-300 bg-white/90 px-4 py-3 text-[15px] text-gray-900 placeholder:text-gray-500 outline-none focus:border-gray-900 focus:bg-white focus:ring-4 focus:ring-gray-900/10 transition-all"
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative min-h-svh flex flex-col">
       <NavBar variant="transparent" />
 
-      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-5 py-20 sm:py-24">
-        <div className="w-full max-w-md">
+      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-8 sm:px-5 sm:py-28">
+        <div className="w-full min-w-0 max-w-md">
           <Link
             href="/"
-            className="animate-fade-down inline-flex items-center gap-2 text-orange-500 mb-6 mx-auto w-fit"
+            className="animate-fade-down hidden sm:flex items-center gap-2 text-orange-500 mb-6 mx-auto w-fit"
           >
             <Logo className="w-6 h-6" />
             <span className="text-xl font-semibold tracking-tight">tadan</span>
           </Link>
 
-          <div className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-7 sm:p-9">
+          <div className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-5 sm:p-9">
             <div className="mb-7">
               <h1 className="text-3xl sm:text-[34px] font-normal leading-[1.1] tracking-tight text-gray-900">
                 Sign in to tadan.
               </h1>
-              <p className="text-gray-500 text-sm mt-2 leading-relaxed">
+              <p className="text-gray-500 text-sm mt-2 leading-relaxed break-words">
                 Pick up where you left off — your scans, variants, and history
                 are waiting.
               </p>
@@ -69,7 +69,7 @@ export default function LoginPage() {
                 </label>
                 <input
                   id="email"
-                  type="email"
+                  type="email" autoComplete="email" autoCapitalize="none" spellCheck={false}
                   placeholder="you@company.com"
                   className={inputClass}
                   value={email}
@@ -87,7 +87,7 @@ export default function LoginPage() {
                   </label>
                   <Link
                     href="/forgot-password"
-                    className="text-[12px] text-gray-500 hover:text-orange-500 transition-colors"
+                    className="inline-flex min-h-11 items-center text-[12px] text-gray-500 hover:text-orange-500 transition-colors"
                   >
                     Forgot?
                   </Link>

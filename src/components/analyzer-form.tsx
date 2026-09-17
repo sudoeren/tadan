@@ -76,7 +76,7 @@ const SAMPLE_URLS = [
 ]
 
 function normalizeUrl(raw: string): string {
-  return raw.match(/^https?:\/\//) ? raw : `https://${raw}`
+  return !raw || raw.match(/^https?:\/\//) ? raw : `https://${raw}`
 }
 
 async function pasteFromClipboard(setInput: (s: string) => void) {
@@ -119,7 +119,7 @@ export default function AnalyzerForm({
                 key={opt.value}
                 type="button"
                 onClick={() => setMode(opt.value as "text" | "url")}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] font-medium rounded-full transition-all ${
+                className={`inline-flex min-h-11 items-center gap-1.5 px-3 py-2 text-[13px] font-medium rounded-full transition-all ${
                   active
                     ? "bg-orange-500 text-white shadow-sm"
                     : "text-gray-500 hover:text-gray-800"
@@ -139,11 +139,12 @@ export default function AnalyzerForm({
       {mode === "text" ? (
         <div className="relative">
           <textarea
+            aria-label="Ad copy"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             placeholder="Paste your ad headline, body copy, and CTA…"
             rows={4}
-            className="w-full resize-y rounded-2xl border-2 border-gray-200 bg-white/90 px-4 py-3 pr-14 text-[15px] leading-relaxed text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900 focus:bg-white focus:ring-0 transition-all"
+            className="w-full resize-y rounded-2xl border-2 border-gray-200 bg-white/90 px-4 py-3 pr-20 text-[15px] leading-relaxed text-gray-900 placeholder:text-gray-400 outline-none focus:border-gray-900 focus:bg-white focus:ring-0 transition-all"
           />
           <button
             type="button"
@@ -160,6 +161,10 @@ export default function AnalyzerForm({
           <Globe className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
           <input
             type="text"
+            inputMode="url"
+            autoCapitalize="none"
+            autoCorrect="off"
+            aria-label="Landing page URL"
             value={input}
             onChange={(e) => setInput(e.target.value)}
             onBlur={(e) => setInput(normalizeUrl(e.target.value.trim()))}
@@ -179,7 +184,7 @@ export default function AnalyzerForm({
       )}
 
       <div className="mt-4">
-        <div className="flex items-baseline justify-between mb-2 gap-3">
+        <div className="flex flex-col sm:flex-row sm:items-baseline justify-between mb-2 gap-2">
           <p className="text-[11px] uppercase tracking-[0.15em] text-gray-400 font-medium">
             Target platforms
           </p>
@@ -197,7 +202,7 @@ export default function AnalyzerForm({
                     : PLATFORMS.map((p) => p.value)
                 )
               }
-              className="text-[11px] font-medium text-gray-500 hover:text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-900 transition-colors"
+              className="shrink-0 whitespace-nowrap min-h-11 text-[11px] font-medium text-gray-500 hover:text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-900 transition-colors"
             >
               {platforms.length === PLATFORMS.length
                 ? "Clear"
@@ -205,13 +210,14 @@ export default function AnalyzerForm({
             </button>
           </div>
         </div>
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
           {PLATFORMS.map((p) => {
             const on = platforms.includes(p.value)
             return (
               <button
                 key={p.value}
                 type="button"
+                aria-pressed={on}
                 onClick={() =>
                   setPlatforms(
                     on
@@ -219,14 +225,14 @@ export default function AnalyzerForm({
                       : [...platforms, p.value]
                   )
                 }
-                className={`group flex items-center gap-2.5 pl-1.5 pr-3.5 py-1.5 rounded-2xl transition-all ${
+                className={`group flex items-center gap-1.5 sm:gap-2.5 pl-1.5 pr-2 sm:pr-3.5 py-1.5 rounded-2xl transition-all ${
                   on
                     ? `${p.tint.bg} shadow-sm`
                     : "bg-white/70 hover:bg-white"
                 }`}
               >
                 <span
-                  className="relative w-8 h-8 rounded-xl flex items-center justify-center transition-colors"
+                  className="relative shrink-0 w-8 h-8 rounded-xl flex items-center justify-center transition-colors"
                   style={{
                     backgroundColor: on ? p.color : `${p.color}1f`,
                   }}
@@ -333,7 +339,7 @@ export default function AnalyzerForm({
         </div>
       </div>
 
-      <div className="mt-5 flex items-center justify-between gap-3">
+      <div className="mt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         {mode === "text" ? (
           <button
             type="button"
@@ -341,7 +347,7 @@ export default function AnalyzerForm({
               setInput(SAMPLE_ADS[sampleIndex])
               setSampleIndex((i) => (i + 1) % SAMPLE_ADS.length)
             }}
-            className="text-[12px] text-gray-500 hover:text-gray-900 transition-colors"
+            className="min-h-11 text-[12px] text-gray-500 hover:text-gray-900 transition-colors"
           >
             Try a sample ad ({sampleIndex + 1}/{SAMPLE_ADS.length}) →
           </button>
@@ -352,7 +358,7 @@ export default function AnalyzerForm({
               setInput(SAMPLE_URLS[sampleUrlIndex])
               setSampleUrlIndex((i) => (i + 1) % SAMPLE_URLS.length)
             }}
-            className="text-[12px] text-gray-500 hover:text-gray-900 transition-colors"
+            className="min-h-11 text-[12px] text-gray-500 hover:text-gray-900 transition-colors"
           >
             Try a sample URL ({sampleUrlIndex + 1}/{SAMPLE_URLS.length}) →
           </button>
@@ -360,7 +366,7 @@ export default function AnalyzerForm({
         <button
           type="submit"
           disabled={!canRun || loading}
-          className="group ml-auto inline-flex items-center gap-2 bg-gray-900 text-white text-sm font-medium pl-5 pr-1.5 py-1.5 rounded-full hover:bg-black disabled:opacity-30 transition-all duration-300"
+          className="group w-full sm:w-auto sm:ml-auto inline-flex items-center justify-center gap-2 bg-gray-900 text-white text-sm font-medium pl-5 pr-1.5 py-1.5 rounded-full hover:bg-black disabled:opacity-30 transition-all duration-300"
         >
           <span className="px-1.5 transition-transform duration-300 group-hover:translate-x-0.5">
             Run compliance scan

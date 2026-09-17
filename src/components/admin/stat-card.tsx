@@ -35,7 +35,7 @@ export function StatCard({
   return (
     <div
       className={cn(
-        "rounded-2xl bg-white/80 backdrop-blur-xl ring-1 p-5",
+        "rounded-2xl bg-white/80 backdrop-blur-xl ring-1 min-w-0 p-4 sm:p-5",
         toneRing
       )}
     >
@@ -48,7 +48,7 @@ export function StatCard({
       {loading ? (
         <Loader2 className="w-5 h-5 text-gray-300 animate-spin" />
       ) : (
-        <p className={cn("text-3xl font-semibold tracking-tight", toneText)}>
+        <p className={cn("break-words text-3xl font-semibold tracking-tight tabular-nums", toneText)}>
           {value}
         </p>
       )}

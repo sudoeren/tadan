@@ -131,7 +131,7 @@ export default function AdminUserDetailPage() {
 
   if (error || !user) {
     return (
-      <div className="px-5 sm:px-8 py-12 max-w-3xl mx-auto">
+      <div className="px-4 sm:px-8 py-12 max-w-3xl mx-auto">
         <Link
           href="/admin/users"
           className="inline-flex items-center gap-1.5 text-[13px] text-gray-500 hover:text-gray-900 mb-6"
@@ -150,7 +150,7 @@ export default function AdminUserDetailPage() {
   const canDelete = !isSelf && !user.isAdmin
 
   return (
-    <div className="relative z-[2] px-5 sm:px-8 pb-16">
+    <div className="relative z-[2] px-4 sm:px-8 pb-16">
       <div className="max-w-4xl mx-auto space-y-6">
         <Link
           href="/admin/users"
@@ -161,10 +161,10 @@ export default function AdminUserDetailPage() {
         </Link>
 
         <header className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.10)] p-5 sm:p-7">
-          <div className="flex items-start gap-4 flex-wrap">
-            <div className="flex-1 min-w-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-start gap-4">
+            <div className="w-full sm:w-auto flex-1 min-w-0">
               <div className="flex items-center gap-2 flex-wrap">
-                <h1 className="text-[20px] sm:text-[24px] font-semibold text-gray-900">
+                <h1 className="break-words text-[20px] sm:text-[24px] font-semibold text-gray-900">
                   {user.name || user.email}
                 </h1>
                 {user.isAdmin && (
@@ -184,7 +184,7 @@ export default function AdminUserDetailPage() {
                 <Mail className="w-3.5 h-3.5 shrink-0" />
                 {user.email}
               </p>
-              <p className="text-[12px] text-gray-400 mt-2">
+              <p className="break-all text-[12px] text-gray-400 mt-2">
                 Joined{" "}
                 {new Date(user.createdAt).toLocaleDateString("en-US", {
                   year: "numeric",
@@ -255,15 +255,15 @@ export default function AdminUserDetailPage() {
                 return (
                   <div
                     key={r.id}
-                    className="rounded-2xl ring-1 ring-gray-200 hover:ring-gray-300 p-4 sm:p-5 transition-all bg-white/70 flex items-start gap-3 sm:gap-4"
+                    className="rounded-2xl ring-1 ring-gray-200 hover:ring-gray-300 p-4 sm:p-5 transition-all bg-white/70 flex flex-col sm:flex-row items-start gap-3 sm:gap-4"
                   >
                     <div
                       className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-base font-semibold ring-1 ${scoreColor(score)}`}
                     >
                       {score}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[14px] font-semibold text-gray-900 truncate leading-snug">
+                    <div className="w-full sm:w-auto flex-1 min-w-0">
+                      <p className="text-[14px] font-semibold text-gray-900 break-words leading-snug">
                         {r.inputType === "url" && r.sourceUrl
                           ? r.sourceUrl
                           : r.rawContent.slice(0, 80)}

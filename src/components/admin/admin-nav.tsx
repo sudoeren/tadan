@@ -15,7 +15,7 @@ export function AdminNav() {
   const pathname = usePathname()
 
   return (
-    <div className="inline-flex items-center gap-1 bg-gray-200/80 rounded-full p-1">
+    <nav aria-label="Admin navigation" className="inline-flex max-w-full items-center gap-1 bg-gray-200/80 rounded-full p-1">
       {NAV_ITEMS.map((item) => {
         const Icon = item.icon
         const active = item.exact
@@ -25,8 +25,9 @@ export function AdminNav() {
           <Link
             key={item.href}
             href={item.href}
+            aria-current={active ? "page" : undefined}
             className={cn(
-              "inline-flex items-center gap-1.5 px-3.5 py-1.5 text-[13px] font-medium rounded-full transition-all",
+              "inline-flex max-w-full min-h-11 items-center gap-1.5 px-4 py-2 text-[13px] font-medium rounded-full transition-all",
               active
                 ? "bg-orange-500 text-white shadow-sm"
                 : "text-gray-500 hover:text-gray-800"
@@ -37,6 +38,6 @@ export function AdminNav() {
           </Link>
         )
       })}
-    </div>
+    </nav>
   )
 }

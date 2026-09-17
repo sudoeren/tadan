@@ -15,9 +15,9 @@ export default function OneScanSection() {
             check your copy against every platform policy in one pass.
           </p>
 
-          <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row sm:justify-center sm:gap-8">
+          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-6">
             {/* Old way */}
-            <div className="flex flex-col items-center rounded-xl border border-gray-200 bg-white p-8">
+            <div className="flex flex-col items-center rounded-xl border border-gray-200 min-w-0 bg-white p-5 sm:p-8">
               <div className="mb-3 text-xs font-medium uppercase tracking-wide text-gray-400">
                 Old way
               </div>
@@ -26,7 +26,7 @@ export default function OneScanSection() {
                 height="200"
                 viewBox="0 0 160 100"
                 fill="none"
-                className="text-gray-300"
+                className="h-auto w-full max-w-[320px] text-gray-300"
               >
                 <rect
                   x="4"
@@ -314,13 +314,14 @@ export default function OneScanSection() {
             {/* With tadan */}
             <div
               style={{ borderColor: "#f97316" }}
-              className="relative flex flex-col items-center rounded-xl border bg-white p-8"
+              className="relative flex flex-col items-center rounded-xl border min-w-0 bg-white p-5 sm:p-8"
             >
               <div className="mb-3 text-xs font-medium uppercase tracking-wide text-orange-500">
                 With tadan
               </div>
-              <div className="relative">
+              <div className="relative w-full max-w-[320px]">
                 <svg
+                  className="h-auto w-full"
                   width="320"
                   height="200"
                   viewBox="0 0 160 100"
@@ -635,7 +636,7 @@ export default function OneScanSection() {
                     ✓
                   </text>
                 </svg>
-                <Logo className="absolute left-[140px] top-[100px] -translate-x-1/2 -translate-y-1/2 w-5 h-5 text-orange-500" />
+                <Logo className="absolute left-[43.75%] top-1/2 -translate-x-1/2 -translate-y-1/2 w-5 h-5 text-orange-500" />
               </div>
             </div>
           </div>

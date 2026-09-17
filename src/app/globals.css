@@ -311,3 +311,30 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: rgba(0, 0, 0, 0.25);
 }
+
+/* Keep content and focused fields clear of the mobile dock and keyboard. */
+@media (max-width: 767px) {
+  body {
+    padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  html {
+    scroll-padding-bottom: calc(98px + env(safe-area-inset-bottom, 0px));
+  }
+  input:not([inputmode="numeric"]), textarea, select { font-size: 16px; }
+  input, textarea, select { scroll-margin-block: 100px; }
+  .document-content { overflow-wrap: anywhere; }
+  .document-content > div:last-child a { display: inline-flex; min-height: 44px; align-items: center; }
+  .admin-content button, .admin-content a:not([class*="block"]) { min-height: 44px; }
+  .admin-content button, .admin-content a { touch-action: manipulation; }
+  .admin-content > div { overflow-wrap: anywhere; }
+  .admin-content section { padding: 16px; }
+
+}
+
+:where(a, button, input, textarea, select, summary):focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flow-dash { animation: none; }
+}

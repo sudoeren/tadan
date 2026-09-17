@@ -137,7 +137,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
   const showingUserFilter = !!userId
 
   return (
-    <div className="relative z-[2] px-5 sm:px-8 pb-16">
+    <div className="relative z-[2] px-4 sm:px-8 pb-16">
       <div className="max-w-4xl mx-auto space-y-6">
         <header className="animate-fade-up">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/30 backdrop-blur-xl ring-1 ring-white/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),0_4px_20px_rgba(0,0,0,0.04)] px-3.5 py-1.5 mb-3">
@@ -209,7 +209,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
 
         <div className="animate-fade-up [animation-delay:80ms] flex items-center gap-3 flex-wrap">
           {!showingUserFilter && (
-            <div className="inline-flex items-center gap-1 bg-gray-200/80 rounded-full p-1">
+            <div className="flex w-full sm:w-auto flex-wrap items-center gap-1 bg-gray-100 rounded-2xl sm:rounded-full p-1">
               {(
                 [
                   { value: "all", label: "All" },
@@ -222,7 +222,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
                     key={opt.value}
                     type="button"
                     onClick={() => changePlatform(opt.value)}
-                    className={`inline-flex items-center gap-1 px-3 py-1.5 text-[12px] font-medium rounded-full transition-all duration-200 ${
+                    className={`inline-flex min-h-11 items-center justify-center flex-1 sm:flex-none gap-1 px-3 py-2 text-[12px] font-medium rounded-full transition-all duration-200 ${
                       active
                         ? "bg-orange-500 text-white shadow-sm scale-105"
                         : "text-gray-500 hover:text-gray-800 hover:bg-gray-300/50"
@@ -272,15 +272,15 @@ function AdminScansContent({ userId }: { userId: string | null }) {
                 return (
                   <div
                     key={r.id}
-                    className="rounded-2xl ring-1 ring-gray-200 hover:ring-gray-300 p-4 sm:p-5 transition-all bg-white/70 flex items-start gap-3 sm:gap-4"
+                    className="rounded-2xl ring-1 ring-gray-200 hover:ring-gray-300 p-4 sm:p-5 transition-all bg-white/70 flex flex-col sm:flex-row items-start gap-3 sm:gap-4"
                   >
                     <div
                       className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-base font-semibold ring-1 ${scoreColor(score)}`}
                     >
                       {score}
                     </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="text-[14px] font-semibold text-gray-900 truncate leading-snug">
+                    <div className="w-full sm:w-auto flex-1 min-w-0">
+                      <p className="text-[14px] font-semibold text-gray-900 break-words leading-snug">
                         {r.inputType === "url" && r.sourceUrl
                           ? r.sourceUrl
                           : r.rawContent.slice(0, 80)}
@@ -326,7 +326,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
                           href={`/admin/users/${r.user.id}`}
                           className="mt-3 -mx-1 flex items-center gap-3 px-3 py-2.5 rounded-xl ring-1 ring-gray-100 hover:ring-orange-200 bg-white/50 hover:bg-orange-50/40 transition-all duration-200 group"
                         >
-                          <div className="flex-1 min-w-0">
+                          <div className="w-full sm:w-auto flex-1 min-w-0">
                             <p className="text-[13px] font-medium text-gray-900 truncate group-hover:text-orange-700 transition-colors">
                               {r.user.name || r.user.email}
                             </p>
@@ -347,7 +347,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
           )}
         </div>
 
-        <div className="flex items-center justify-between text-[12px] text-gray-500">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-gray-500">
           <span>
             Showing {records.length === 0 ? 0 : offset + 1}–
             {offset + records.length} of {total}
@@ -357,7 +357,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
               type="button"
               onClick={() => setOffset(Math.max(0, offset - limit))}
               disabled={offset === 0 || loading}
-              className="px-3 py-1.5 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
+              className="min-h-11 px-4 py-2 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
             >
               Previous
             </button>
@@ -365,7 +365,7 @@ function AdminScansContent({ userId }: { userId: string | null }) {
               type="button"
               onClick={() => setOffset(offset + limit)}
               disabled={!hasMore || loading}
-              className="px-3 py-1.5 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
+              className="min-h-11 px-4 py-2 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
             >
               Next
             </button>

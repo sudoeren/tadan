@@ -31,8 +31,8 @@ const GLOBE_CONFIG: COBEOptions = {
 
 export default function GlobeFeatureSection() {
   return (
-    <section className="relative w-full overflow-hidden rounded-3xl bg-gray-100 px-6 py-14 sm:px-12 sm:py-16 md:px-16 md:py-20">
-      <div className="flex flex-col-reverse items-center justify-between gap-10 md:flex-row">
+    <section className="relative w-full overflow-hidden rounded-3xl bg-gray-100 px-5 py-10 sm:px-12 sm:py-16 md:px-16 md:py-20">
+      <div className="flex flex-col-reverse items-center justify-between gap-6 md:flex-row">
         <div className="z-10 max-w-xl text-left">
           <h2 className="text-3xl sm:text-4xl font-normal text-gray-900 leading-[1.1] tracking-tight">
             See how{" "}
@@ -55,7 +55,7 @@ export default function GlobeFeatureSection() {
           </Link>
         </div>
         <div className="relative h-[180px] w-full max-w-xl">
-          <Globe className="absolute -bottom-20 -right-40 scale-150" />
+          <Globe className="absolute -bottom-12 left-1/2 -translate-x-1/2 sm:left-auto sm:translate-x-0 sm:-bottom-20 sm:-right-40 sm:scale-150" />
         </div>
       </div>
     </section>

@@ -63,7 +63,7 @@ export function CtaSection({ bgUrl }: CtaSectionProps) {
     <section className="relative bg-white py-16 sm:py-20">
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         <div
-          className="relative rounded-3xl overflow-hidden p-10 sm:p-16 lg:p-20 text-center"
+          className="relative rounded-3xl overflow-hidden px-5 py-10 sm:p-16 lg:p-20 text-center"
           style={{
             backgroundImage: `url(${bgUrl})`,
             backgroundSize: "cover",

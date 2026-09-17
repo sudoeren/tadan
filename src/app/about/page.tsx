@@ -48,11 +48,11 @@ const CONTACTS = [
 
 export default function AboutPage() {
   return (
-    <div className="relative min-h-screen bg-white flex flex-col">
+    <div className="relative min-h-svh bg-white flex flex-col">
       <NavBar variant="transparent" />
 
-      <main className="relative z-[1] flex-1 pt-28 sm:pt-32 pb-4 px-5 sm:px-8">
-        <article className="mx-auto max-w-3xl">
+      <main className="relative z-[1] flex-1 pt-28 sm:pt-32 pb-4 px-4 sm:px-8">
+        <article className="document-content mx-auto max-w-3xl">
           <div className="mb-10">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gray-400 font-medium">
               About
@@ -66,7 +66,7 @@ export default function AboutPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-7 sm:p-10 space-y-5 text-[15px] leading-relaxed text-gray-700">
+          <div className="rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-5 sm:p-10 space-y-5 text-[15px] leading-relaxed text-gray-700">
             <p>
               Meet <span className="text-orange-500 font-semibold">tadan</span>. The only policy expert that works weekends. It checks ad copy and landing
               pages against the policies of Meta, Google, Taboola, and TikTok
@@ -84,14 +84,12 @@ export default function AboutPage() {
               me. If you have feedback, especially the painful kind,
               I&apos;d genuinely love to hear it.
             </p>
-            <p>
-            </p>
           </div>
 
           <h2 className="mt-12 mb-4 text-[12px] uppercase tracking-[0.2em] text-gray-400 font-medium">
             Get in touch
           </h2>
-          <div className="grid sm:grid-cols-3 gap-3">
+          <div className="grid md:grid-cols-3 gap-3">
             {CONTACTS.map((c) => {
               const Icon = c.icon
               const isExternal = "external" in c && c.external
@@ -110,7 +108,7 @@ export default function AboutPage() {
                     <p className="text-[11px] uppercase tracking-wider text-gray-500 font-medium">
                       {c.label}
                     </p>
-                    <p className="text-[13px] font-medium text-gray-900 truncate">
+                    <p className="text-[13px] font-medium text-gray-900 break-words">
                       {c.value}
                     </p>
                   </div>

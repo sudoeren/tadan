@@ -169,14 +169,14 @@ export default function HomePage() {
 
   return (
     <>
-      {/* HERO — centered, unchanged */}
-      <section className="relative min-h-[100svh] overflow-hidden flex flex-col">
+      {/* The mobile hero leaves room for the bottom navigation. */}
+      <section className="relative min-h-[calc(100svh-92px)] md:min-h-svh overflow-hidden flex flex-col">
         <NavBar variant="transparent" />
 
-        <div className="relative z-[2] flex-1 min-h-20 sm:min-h-28 lg:min-h-36 shrink-0" />
+        <div className="relative z-[2] flex-1 min-h-24 sm:min-h-28 lg:min-h-36 shrink-0" />
 
         <div className="relative z-[2] flex flex-col items-center text-center px-5 max-w-5xl mx-auto w-full">
-          <h1 className="text-gray-900 font-normal leading-[1.02] tracking-[-0.04em] text-[44px] min-[400px]:text-[48px] sm:text-[68px] lg:text-[80px] xl:text-[92px]">
+          <h1 className="text-gray-900 font-normal leading-[1.02] tracking-[-0.04em] text-[clamp(2.25rem,10.5vw,3rem)] sm:text-[68px] lg:text-[80px] xl:text-[92px]">
             <span className="block animate-fade-up">Ship compliant ads.</span>
             <span className="block animate-fade-up [animation-delay:100ms]">
               Not banned accounts.
@@ -231,13 +231,14 @@ export default function HomePage() {
                 value={searchInput}
                 onChange={(e) => setSearchInput(e.target.value)}
                 placeholder="Paste your ad copy or landing page URL…"
-                className="flex-1 bg-transparent text-sm sm:text-[15px] text-gray-900 placeholder:text-gray-400 outline-none py-2"
+                className="min-w-0 flex-1 bg-transparent text-sm sm:text-[15px] text-gray-900 placeholder:text-gray-400 outline-none py-2"
                 aria-label="Search ad content or URL"
               />
               <button
                 type="submit"
                 disabled={!searchInput.trim()}
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-orange-500 text-white hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 transition-transform shrink-0 inline-flex items-center justify-center"
+                aria-label="Scan ad content"
+                className="w-11 h-11 rounded-full bg-orange-500 text-white hover:scale-105 active:scale-95 disabled:opacity-40 disabled:hover:scale-100 transition-transform shrink-0 inline-flex items-center justify-center"
               >
                 <ArrowUp className="w-4 h-4 sm:w-[18px] sm:h-[18px]" />
               </button>
@@ -381,7 +382,7 @@ export default function HomePage() {
 
       {/* HOW IT WORKS — globe CTA */}
       <section className="relative bg-white py-16 sm:py-20">
-        <div className="max-w-6xl mx-auto px-5 sm:px-8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-8">
           <GlobeFeatureSection />
         </div>
       </section>

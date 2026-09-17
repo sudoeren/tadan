@@ -74,7 +74,7 @@ function CopyBtn({ text, label = "Copy" }: { text: string; label?: string }) {
         setOk(true)
         setTimeout(() => setOk(false), 2000)
       }}
-      className="inline-flex items-center gap-1.5 text-[12px] text-gray-500 hover:text-gray-900 transition-colors"
+      className="inline-flex min-h-11 items-center gap-1.5 text-[12px] text-gray-500 hover:text-gray-900 transition-colors"
     >
       {ok ? (
         <Check className="w-3.5 h-3.5 text-emerald-500" />
@@ -243,7 +243,7 @@ function VariantCard({ variant, index }: { variant: Variant; index: number }) {
       className="animate-fade-up rounded-2xl bg-white/90 ring-1 ring-white/40 hover:ring-gray-200 p-4 transition-all"
       style={{ animationDelay: `${index * 80 + 150}ms` }}
     >
-      <div className="flex items-center gap-3 mb-3">
+      <div className="flex flex-wrap items-center gap-3 mb-3">
         <span className="flex h-6 w-6 items-center justify-center rounded-lg bg-gray-100 text-[11px] font-mono font-semibold text-gray-500">
           {index + 1}
         </span>
@@ -365,7 +365,7 @@ export default function ScanResult({ result, platforms, onScanAnother }: ScanRes
   })
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 break-words">
       <div className="grid grid-cols-1 lg:grid-cols-[auto_1fr] gap-5 lg:gap-6 items-stretch">
         <div className="flex justify-center lg:justify-start">
           <ScoreGauge score={result.riskScore} />
@@ -415,7 +415,7 @@ export default function ScanResult({ result, platforms, onScanAnother }: ScanRes
                   )}
                   style={{ animationDelay: `${i * 60}ms` }}
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="flex flex-wrap sm:flex-nowrap items-start gap-3">
                     <AlertTriangle
                       className={cn(
                         "w-4 h-4 mt-0.5 shrink-0",

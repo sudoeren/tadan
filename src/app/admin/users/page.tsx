@@ -79,7 +79,7 @@ export default function AdminUsersPage() {
   }, [q, offset])
 
   return (
-    <div className="relative z-[2] px-5 sm:px-8 pb-16">
+    <div className="relative z-[2] px-4 sm:px-8 pb-16">
       <div className="max-w-4xl mx-auto space-y-6">
         <header className="animate-fade-up">
           <div className="inline-flex items-center gap-1.5 rounded-full bg-white/30 backdrop-blur-xl ring-1 ring-white/40 shadow-[inset_0_1px_0_0_rgba(255,255,255,0.5),0_4px_20px_rgba(0,0,0,0.04)] px-3.5 py-1.5 mb-3">
@@ -114,10 +114,11 @@ export default function AdminUsersPage() {
         </div>
 
         <div className="animate-fade-up [animation-delay:80ms]">
-          <label className="relative block max-w-sm">
+          <label className="relative block sm:max-w-sm">
             <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-orange-500" />
             <input
               type="search"
+              aria-label="Search users"
               value={inputValue}
               onChange={(e) => handleSearch(e.target.value)}
               placeholder="Search by email or name…"
@@ -148,9 +149,9 @@ export default function AdminUsersPage() {
                 <Link
                   key={u.id}
                   href={`/admin/users/${u.id}`}
-                  className="flex items-center gap-4 px-4 sm:px-5 py-4 rounded-2xl ring-1 ring-gray-100 hover:ring-orange-200 bg-white/50 hover:bg-orange-50/40 transition-all duration-200 group"
+                  className="flex flex-col items-start sm:flex-row sm:items-center gap-3 px-4 sm:px-5 py-4 rounded-2xl ring-1 ring-gray-100 hover:ring-orange-200 bg-white/50 hover:bg-orange-50/40 transition-all duration-200 group"
                 >
-                  <div className="flex-1 min-w-0">
+                  <div className="w-full sm:w-auto flex-1 min-w-0">
                     <p className="text-[14px] font-medium text-gray-900 truncate group-hover:text-orange-700 transition-colors">
                       {u.name || u.email}
                     </p>
@@ -158,7 +159,7 @@ export default function AdminUsersPage() {
                       {u.email}
                     </p>
                   </div>
-                  <div className="hidden sm:flex flex-col items-end shrink-0">
+                  <div className="flex w-full sm:w-auto flex-row sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0">
                     <span className="text-[12px] font-medium text-gray-700 tabular-nums">
                       {u.analysisCount} scan{u.analysisCount !== 1 ? "s" : ""}
                     </span>
@@ -177,7 +178,7 @@ export default function AdminUsersPage() {
           )}
         </div>
 
-        <div className="flex items-center justify-between text-[12px] text-gray-500">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-[12px] text-gray-500">
           <span>
             Showing {records.length === 0 ? 0 : offset + 1}–
             {offset + records.length} of {total}
@@ -187,7 +188,7 @@ export default function AdminUsersPage() {
               type="button"
               onClick={() => setOffset(Math.max(0, offset - limit))}
               disabled={offset === 0 || loading}
-              className="px-3 py-1.5 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
+              className="min-h-11 px-4 py-2 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
             >
               Previous
             </button>
@@ -195,7 +196,7 @@ export default function AdminUsersPage() {
               type="button"
               onClick={() => setOffset(offset + limit)}
               disabled={!hasMore || loading}
-              className="px-3 py-1.5 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
+              className="min-h-11 px-4 py-2 rounded-full ring-1 ring-gray-200 hover:bg-gray-100 disabled:opacity-30 disabled:hover:bg-transparent"
             >
               Next
             </button>

@@ -72,7 +72,7 @@ export default function AuthPromptModal({
   if (!shouldRender) return null
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[100] px-3 sm:px-5 pb-3 sm:pb-5 pointer-events-none">
+    <div className="fixed inset-x-0 bottom-[calc(88px+env(safe-area-inset-bottom))] md:bottom-0 z-[100] px-3 sm:px-5 pb-3 sm:pb-5 pointer-events-none">
       <div
         role="status"
         aria-live="polite"

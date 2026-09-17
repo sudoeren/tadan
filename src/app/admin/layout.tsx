@@ -11,12 +11,12 @@ export default function AdminLayout({
 }) {
   return (
     <AdminGuard>
-      <div className="bg-white min-h-screen flex flex-col">
+      <div className="bg-white min-h-svh flex flex-col">
         <NavBar variant="transparent" />
-        <div className="pt-24 sm:pt-28 px-5 sm:px-8 pb-4 flex justify-center">
+        <div className="pt-24 sm:pt-28 px-4 sm:px-8 pb-4 flex justify-center">
           <AdminNav />
         </div>
-        <main className="flex-1">{children}</main>
+        <main className="admin-content flex-1 min-w-0">{children}</main>
       </div>
     </AdminGuard>
   )

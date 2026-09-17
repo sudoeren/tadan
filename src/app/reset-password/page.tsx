@@ -29,10 +29,10 @@ export default function ResetPasswordPage() {
 
 function ResetPasswordFallback() {
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative min-h-svh flex flex-col">
       <NavBar variant="transparent" />
-      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-5">
-        <div className="w-full max-w-md text-center">
+      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-8 sm:px-5">
+        <div className="w-full min-w-0 max-w-md text-center">
           <h1 className="text-3xl sm:text-[34px] font-normal leading-[1.1] tracking-tight text-gray-900 mb-3">
             Loading…
           </h1>
@@ -87,10 +87,10 @@ function ResetPasswordInner() {
 
   if (!token) {
     return (
-      <div className="relative min-h-screen flex flex-col">
+      <div className="relative min-h-svh flex flex-col">
         <NavBar variant="transparent" />
-        <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-5">
-          <div className="w-full max-w-md text-center">
+        <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-8 sm:px-5">
+          <div className="w-full min-w-0 max-w-md text-center">
             <h1 className="text-3xl sm:text-[34px] font-normal leading-[1.1] tracking-tight text-gray-900 mb-3">
               Invalid link
             </h1>
@@ -114,10 +114,10 @@ function ResetPasswordInner() {
 
   if (done) {
     return (
-      <div className="relative min-h-screen flex flex-col">
+      <div className="relative min-h-svh flex flex-col">
         <NavBar variant="transparent" />
-        <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-5">
-          <div className="w-full max-w-md text-center animate-fade-up">
+        <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-8 sm:px-5">
+          <div className="w-full min-w-0 max-w-md text-center animate-fade-up">
             <div className="h-14 w-14 rounded-2xl bg-emerald-50 ring-1 ring-emerald-200 flex items-center justify-center mx-auto mb-5">
               <Check className="w-7 h-7 text-emerald-500" strokeWidth={3} />
             </div>
@@ -143,25 +143,25 @@ function ResetPasswordInner() {
   }
 
   return (
-    <div className="relative min-h-screen flex flex-col">
+    <div className="relative min-h-svh flex flex-col">
       <NavBar variant="transparent" />
 
-      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-5 py-20 sm:py-24">
-        <div className="w-full max-w-md text-center">
+      <div className="relative z-[2] flex-1 flex flex-col items-center justify-center px-4 pt-24 pb-8 sm:px-5 sm:py-28">
+        <div className="w-full min-w-0 max-w-md text-center">
           <Link
             href="/"
-            className="animate-fade-down inline-flex items-center gap-2 text-orange-500 mb-6 mx-auto w-fit"
+            className="animate-fade-down hidden sm:flex items-center gap-2 text-orange-500 mb-6 mx-auto w-fit"
           >
             <Logo className="w-6 h-6" />
             <span className="text-xl font-semibold tracking-tight">tadan</span>
           </Link>
 
-          <div className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-7 sm:p-9 text-left">
+          <div className="animate-fade-up rounded-3xl bg-white/80 backdrop-blur-xl ring-1 ring-white/40 shadow-[0_20px_60px_rgba(0,0,0,0.12)] p-5 sm:p-9 text-left">
             <div className="mb-7">
               <h1 className="text-3xl sm:text-[34px] font-normal leading-[1.1] tracking-tight text-gray-900">
                 Set a new password
               </h1>
-              <p className="text-gray-500 text-sm mt-2 leading-relaxed">
+              <p className="text-gray-500 text-sm mt-2 leading-relaxed break-words">
                 Must be at least 8 characters. Make it strong — use uppercase,
                 lowercase, numbers, and symbols.
               </p>
@@ -190,7 +190,7 @@ function ResetPasswordInner() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-700 p-1 transition-colors"
+                    className="absolute right-1 top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center text-gray-400 hover:text-gray-700 transition-colors"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                   >
                     {showPassword ? (

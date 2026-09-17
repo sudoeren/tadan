@@ -21,23 +21,23 @@ export function Footer() {
               </span>
             </Link>
 
-            <div className="flex items-center gap-5">
-              <nav className="flex items-center gap-5">
+            <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-5">
+              <nav aria-label="Footer navigation" className="flex flex-wrap items-center justify-center gap-4 sm:gap-5">
                 <Link
                   href="/about"
-                  className="hover:text-gray-900 transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-gray-900 transition-colors"
                 >
                   About
                 </Link>
                 <Link
                   href="/privacy"
-                  className="hover:text-gray-900 transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-gray-900 transition-colors"
                 >
                   Privacy
                 </Link>
                 <Link
                   href="/terms"
-                  className="hover:text-gray-900 transition-colors"
+                  className="inline-flex min-h-11 items-center hover:text-gray-900 transition-colors"
                 >
                   Terms
                 </Link>

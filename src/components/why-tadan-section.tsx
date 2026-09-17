@@ -59,7 +59,7 @@ export default function WhyTadanSection() {
             ].map((item, i) => (
               <div
                 key={item.n}
-                className="animate-fade-up p-8 sm:p-10 hover:bg-white/60 transition-colors duration-300"
+                className="animate-fade-up border-b border-gray-100 p-5 sm:p-10 md:border-0 hover:bg-white/60 transition-colors duration-300"
                 style={{ animationDelay: `${i * 120}ms` }}
               >
                 <div className="text-3xl sm:text-4xl font-mono text-orange-500 mb-3 tracking-tight">

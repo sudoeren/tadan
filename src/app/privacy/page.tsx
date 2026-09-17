@@ -223,11 +223,11 @@ const SECTIONS = [
 
 export default function PrivacyPage() {
   return (
-    <div className="relative min-h-screen bg-white">
+    <div className="relative min-h-svh bg-white">
       <NavBar variant="transparent" />
 
-      <main className="relative z-[1] pt-28 sm:pt-32 pb-20 px-5 sm:px-8">
-        <article className="mx-auto max-w-3xl">
+      <main className="relative z-[1] pt-28 sm:pt-32 pb-20 px-4 sm:px-8">
+        <article className="document-content mx-auto max-w-3xl">
           <div className="mb-10">
             <p className="text-[12px] uppercase tracking-[0.2em] text-gray-400 font-medium">
               Legal
@@ -240,9 +240,20 @@ export default function PrivacyPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-7 sm:p-10 space-y-10">
+          <details className="mb-6 rounded-2xl border border-gray-200 bg-gray-50 px-5">
+            <summary className="cursor-pointer py-4 text-sm font-medium">On this page</summary>
+            <nav aria-label="Page contents" className="grid gap-1 pb-4 sm:grid-cols-2">
+              {SECTIONS.map((section, index) => (
+                <a key={section.title} href={`#section-${index + 1}`} className="flex min-h-11 items-center py-2 text-sm text-gray-600 hover:text-orange-600">
+                  {section.title}
+                </a>
+              ))}
+            </nav>
+          </details>
+
+          <div className="rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-5 sm:p-10 space-y-10">
             {SECTIONS.map((section) => (
-              <section key={section.title}>
+              <section key={section.title} id={`section-${SECTIONS.indexOf(section) + 1}`} className="scroll-mt-24">
                 <h2 className="text-xl sm:text-2xl font-medium tracking-tight text-gray-900">
                   {section.title}
                 </h2>
