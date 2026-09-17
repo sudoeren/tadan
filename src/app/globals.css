@@ -313,6 +313,12 @@ body {
 }
 
 /* Keep content and focused fields clear of the mobile dock and keyboard. */
+/* Footer-less pages (analyzer, history, admin…) sit on white so the fixed
+   hero artwork never shows through their empty space. */
+#site-content:not(:has(footer)):not(:has(.auth-page)) {
+  background: #fff;
+}
+
 @media (max-width: 767px) {
   #site-content:not(:has(footer)):not(:has(.auth-page)) {
     padding-bottom: calc(92px + env(safe-area-inset-bottom, 0px));
