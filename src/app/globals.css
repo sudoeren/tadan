@@ -338,6 +338,19 @@ body {
   outline: 2px solid #f97316;
   outline-offset: 3px;
 }
+
+/* Auth screens: one clean focus indicator per control. Fields rely on their
+   orange border + ring, so the default outline is suppressed there. */
+.auth-page :where(input, textarea, select),
+.auth-page :where(input, textarea, select):focus,
+.auth-page :where(input, textarea, select):focus-visible {
+  outline: none;
+}
+
+.auth-page :where(a, button):focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 2px;
+}
 @media (prefers-reduced-motion: reduce) {
   .flow-dash { animation: none; }
 }
