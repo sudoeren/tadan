@@ -22,9 +22,8 @@ export const metadata: Metadata = {
     "Scan ad copy and landing pages against Meta, Google, TikTok, and Taboola policies. Get instant risk scores, violations, and safe alternatives that preserve your marketing hook.",
 }
 
-const UMAMI_SRC =
-  "https://umami-x7rusnpsmhmu5aj8gy6wfrb2.erencakar.com/script.js"
-const UMAMI_WEBSITE_ID = "fcb4e1ef-4b38-44fe-82ae-d4ab82e1102c"
+const UMAMI_SRC = "https://umami.erencakar.com/script.js"
+const UMAMI_WEBSITE_ID = "a9605381-4870-464e-b357-1cb9a11213ee"
 
 export default function RootLayout({
   children,
