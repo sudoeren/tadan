@@ -65,12 +65,12 @@ export function NavBar({
 
   const innerClasses = isTransparent
     ? [
-        "grid grid-cols-[1fr_auto_1fr] items-center mx-auto transition-all duration-300 ease-out",
+        "grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center mx-auto transition-all duration-300 ease-out",
         scrolled
-          ? "h-20 sm:h-24 md:h-12 max-w-5xl md:max-w-2xl md:bg-white md:backdrop-blur-xl md:rounded-full md:ring-1 md:ring-black/5 md:shadow-lg md:shadow-black/5 px-5 sm:px-8 md:px-4"
+          ? "h-20 sm:h-24 md:h-12 max-w-5xl md:max-w-3xl md:bg-white md:backdrop-blur-xl md:rounded-full md:ring-1 md:ring-black/5 md:shadow-lg md:shadow-black/5 px-5 sm:px-8 md:px-4"
           : "h-20 sm:h-24 max-w-5xl px-5 sm:px-8 lg:px-10",
       ].join(" ")
-    : "grid grid-cols-[1fr_auto_1fr] items-center h-20 sm:h-24 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10"
+    : "grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center h-20 sm:h-24 max-w-5xl mx-auto px-5 sm:px-8 lg:px-10"
 
   const ctaHref = hasAuthedBefore ? "/login" : "/signup"
 
@@ -121,7 +121,7 @@ export function NavBar({
               )}
               <button
                 onClick={() => signOut()}
-                className="bg-orange-500 text-white text-[13px] font-medium px-4 sm:px-5 py-2 rounded-full hover:bg-orange-600 transition-colors"
+                className="shrink-0 whitespace-nowrap bg-orange-500 text-white text-[13px] font-medium px-4 sm:px-5 py-2 rounded-full hover:bg-orange-600 transition-colors"
               >
                 Sign out
               </button>
@@ -131,7 +131,7 @@ export function NavBar({
               <SignInButton className="px-4 sm:px-5 py-2 text-[13px]" />
               <Link
                 href={ctaHref}
-                className="bg-orange-500 text-white text-[13px] font-medium px-4 sm:px-5 py-2 rounded-full hover:bg-orange-600 transition-colors"
+                className="shrink-0 whitespace-nowrap bg-orange-500 text-white text-[13px] font-medium px-4 sm:px-5 py-2 rounded-full hover:bg-orange-600 transition-colors"
               >
                 Get started
               </Link>
