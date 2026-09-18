@@ -42,7 +42,18 @@ export function Footer() {
                   Terms
                 </Link>
               </nav>
-              <p className="text-gray-400">© 2026 tadan</p>
+              <p className="text-gray-400">
+                © 2026 tadan ·{" "}
+                <a
+                  href="https://erencakar.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="hover:text-gray-900 transition-colors"
+                >
+                  Eren Çakar
+                </a>{" "}
+                tarafından yapıldı
+              </p>
             </div>
           </div>
         </div>
