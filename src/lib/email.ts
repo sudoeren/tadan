@@ -2,7 +2,7 @@ import { Resend } from "resend"
 
 const RESEND_API_KEY = process.env.RESEND_API_KEY
 const FROM_ADDRESS =
-  process.env.EMAIL_FROM_ADDRESS ?? "tadan <noreply@tadan.app>"
+  process.env.EMAIL_FROM_ADDRESS ?? "tadan <noreply@example.com>"
 
 export const emailEnabled = Boolean(RESEND_API_KEY)
 

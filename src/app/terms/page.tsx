@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
+import { ArchivedNotice } from "@/components/archived-notice"
 
 export const metadata = {
   title: "Terms of Service — tadan",
@@ -166,12 +167,13 @@ const SECTIONS = [
     title: "11. Contact",
     body: (
       <p>
-        Questions about these terms? Email us at{" "}
+        The project is archived and its contact address is retired. The source
+        code remains available at{" "}
         <a
-          href="mailto:tadan@erencakar.com"
+          href="https://github.com/sudoeren/tadan"
           className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-900"
         >
-          tadan@erencakar.com
+          github.com/sudoeren/tadan
         </a>
         .
       </p>
@@ -194,9 +196,11 @@ export default function TermsPage() {
               Terms of Service
             </h1>
             <p className="mt-3 text-sm text-gray-500">
-              Last updated: January 2026
+              Last updated: December 2026
             </p>
           </div>
+
+          <ArchivedNotice />
 
           <details className="mb-6 rounded-2xl border border-gray-200 bg-gray-50 px-5">
             <summary className="cursor-pointer py-4 text-sm font-medium">On this page</summary>

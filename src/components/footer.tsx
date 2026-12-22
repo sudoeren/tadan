@@ -43,7 +43,7 @@ export function Footer() {
                 </Link>
               </nav>
               <p className="text-gray-400">
-                © 2026 tadan · Built by{" "}
+                © 2026 tadan · Archived · Built by{" "}
                 <a
                   href="https://erencakar.com"
                   target="_blank"

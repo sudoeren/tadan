@@ -1,6 +1,5 @@
 import type { Metadata, Viewport } from "next"
 import { Geist_Mono } from "next/font/google"
-import Script from "next/script"
 import { MobileNav } from "@/components/mobile-nav"
 import { BackgroundLayer } from "@/components/background-layer"
 import "./globals.css"
@@ -22,9 +21,6 @@ export const metadata: Metadata = {
     "Scan ad copy and landing pages against Meta, Google, TikTok, and Taboola policies. Get instant risk scores, violations, and safe alternatives that preserve your marketing hook.",
 }
 
-const UMAMI_SRC = "https://umami.erencakar.com/script.js"
-const UMAMI_WEBSITE_ID = "a9605381-4870-464e-b357-1cb9a11213ee"
-
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -45,11 +41,6 @@ export default function RootLayout({
         <BackgroundLayer />
         <div id="site-content" className="relative min-w-0 flex-1">{children}</div>
         <MobileNav />
-        <Script
-          src={UMAMI_SRC}
-          data-website-id={UMAMI_WEBSITE_ID}
-          strategy="afterInteractive"
-        />
       </body>
     </html>
   )

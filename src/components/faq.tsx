@@ -6,12 +6,16 @@ import { cn } from "@/lib/utils"
 
 const ITEMS = [
   {
+    q: "Is tadan still active?",
+    a: "No. The project is archived, the hosted version is offline, and there will be no further updates. The code stays public, so you can still self-host it. The bundled ad policies are snapshots and may be out of date.",
+  },
+  {
     q: "Is tadan open source?",
-    a: "Yes. tadan is open source under the GNU AGPL-3.0 license. You can browse the code, submit issues, and contribute at github.com/sudoeren/tadan. Self-hosting is straightforward — the README covers the full setup.",
+    a: "Yes. tadan is open source under the GNU AGPL-3.0 license. The repository is archived, but you can browse and fork the code at github.com/sudoeren/tadan. Self-hosting is straightforward — the README covers the full setup.",
   },
   {
     q: "Which platforms do you support?",
-    a: "Meta Ads (Facebook + Instagram), Google Ads, TikTok, and Taboola. Outbrain, X Ads, and LinkedIn are on the roadmap. The policy database is modular, so adding a new network is a single new file plus a one-line addition to the policy map.",
+    a: "Meta Ads (Facebook + Instagram), Google Ads, TikTok, and Taboola. The policy database is modular, so adding a new network is a single new file plus a one-line addition to the policy map.",
   },
   {
     q: "What does the risk score mean?",

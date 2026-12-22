@@ -1,13 +1,14 @@
 import Link from "next/link"
-import { ArrowUpRight, Mail, User } from "lucide-react"
+import { ArrowUpRight, User } from "lucide-react"
 import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
+import { ArchivedNotice } from "@/components/archived-notice"
 import { Logo } from "@/components/logo"
 
 export const metadata = {
   title: "About — tadan",
   description:
-    "tadan is an ad compliance AI built solo by Eren Çakar. Here's the story, the stack, and how to get in touch.",
+    "tadan is an ad compliance AI built solo by Eren Çakar. The project is archived and no longer live.",
 }
 
 function GitHubIcon({ className }: { className?: string }) {
@@ -24,12 +25,6 @@ function GitHubIcon({ className }: { className?: string }) {
 }
 
 const CONTACTS = [
-  {
-    icon: Mail,
-    label: "Project",
-    value: "tadan@erencakar.com",
-    href: "mailto:tadan@erencakar.com",
-  },
   {
     icon: User,
     label: "Personal",
@@ -66,6 +61,8 @@ export default function AboutPage() {
             </p>
           </div>
 
+          <ArchivedNotice />
+
           <div className="rounded-3xl bg-white ring-1 ring-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.04)] p-5 sm:p-10 space-y-5 text-[15px] leading-relaxed text-gray-700">
             <p>
               Meet <span className="text-orange-500 font-semibold">tadan</span>. The only policy expert that works weekends. It checks ad copy and landing
@@ -80,16 +77,15 @@ export default function AboutPage() {
               Çakar.
             </p>
             <p>
-              It&apos;s still early. If something feels rough, that&apos;s on
-              me. If you have feedback, especially the painful kind,
-              I&apos;d genuinely love to hear it.
+              The project has since been archived. The code stays public, so
+              you can still read it, fork it, or run it yourself.
             </p>
           </div>
 
           <h2 className="mt-12 mb-4 text-[12px] uppercase tracking-[0.2em] text-gray-400 font-medium">
             Get in touch
           </h2>
-          <div className="grid md:grid-cols-3 gap-3">
+          <div className="grid md:grid-cols-2 gap-3">
             {CONTACTS.map((c) => {
               const Icon = c.icon
               const isExternal = "external" in c && c.external

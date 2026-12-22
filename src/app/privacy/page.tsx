@@ -1,6 +1,7 @@
 import Link from "next/link"
 import { NavBar } from "@/components/nav-bar"
 import { Footer } from "@/components/footer"
+import { ArchivedNotice } from "@/components/archived-notice"
 
 export const metadata = {
   title: "Privacy Policy — tadan",
@@ -47,24 +48,6 @@ const SECTIONS = [
           address, user agent, timestamps) to operate the service, prevent
           abuse, and debug issues.
         </p>
-        <p>
-          <strong>Anonymous analytics.</strong> We use{" "}
-          <a
-            href="https://umami.is"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-900"
-          >
-            Umami
-          </a>{" "}
-          to collect anonymized, aggregate page-view statistics (which
-          pages are visited, what device or country a visit came from).
-          This helps us understand how tadan is used so we can prioritize
-          improvements. Umami is configured to be cookie-less and does not
-          collect any personally identifiable information. You can opt out
-          by enabling your browser&apos;s &ldquo;Do Not Track&rdquo; signal —
-          Umami respects it automatically.
-        </p>
       </>
     ),
   },
@@ -96,12 +79,6 @@ const SECTIONS = [
           advertising cookies.
         </p>
         <p>
-          <strong>Analytics.</strong> Our self-hosted Umami instance is
-          configured without cookies. It identifies unique visitors using
-          a one-way hash of IP address + user agent that is rotated every
-          24 hours, and does not set anything in your browser&apos;s storage.
-        </p>
-        <p>
           <strong>Local storage.</strong> We store one flag in your
           browser&apos;s localStorage to remember whether you have signed in
           on this device before. This is used only to route the
@@ -127,24 +104,8 @@ const SECTIONS = [
           our scanner compares against.
         </p>
         <p>
-          For aggregate, anonymized usage analytics we use{" "}
-          <a
-            href="https://umami.is"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-900"
-          >
-            Umami
-          </a>
-          , self-hosted on our own infrastructure. The analytics script
-          receives only the current page URL, referrer, viewport size, and
-          a rotated visitor hash. It does not receive your account email,
-          scan content, or any other input you type into tadan.
-        </p>
-        <p>
           We do not sell your data. We do not share your scan content with
-          other customers. Aggregated, anonymized usage statistics may be
-          used to improve the product.
+          other customers.
         </p>
       </>
     ),
@@ -208,12 +169,13 @@ const SECTIONS = [
     title: "10. Contact",
     body: (
       <p>
-        Questions about this policy or your data? Email us at{" "}
+        The project is archived and its contact address is retired. The source
+        code remains available at{" "}
         <a
-          href="mailto:tadan@erencakar.com"
+          href="https://github.com/sudoeren/tadan"
           className="text-gray-900 underline underline-offset-2 decoration-gray-300 hover:decoration-gray-900"
         >
-          tadan@erencakar.com
+          github.com/sudoeren/tadan
         </a>
         .
       </p>
@@ -236,9 +198,11 @@ export default function PrivacyPage() {
               Privacy Policy
             </h1>
             <p className="mt-3 text-sm text-gray-500">
-              Last updated: June 2026
+              Last updated: December 2026
             </p>
           </div>
+
+          <ArchivedNotice />
 
           <details className="mb-6 rounded-2xl border border-gray-200 bg-gray-50 px-5">
             <summary className="cursor-pointer py-4 text-sm font-medium">On this page</summary>

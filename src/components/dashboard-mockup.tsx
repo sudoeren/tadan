@@ -29,7 +29,7 @@ export function DashboardMockup() {
         <div className="flex-1 flex justify-center">
           <div className="bg-[#1a1a1c] rounded-md px-6 py-1 flex items-center gap-1.5 text-[10px] text-white/60">
             <Monitor className="w-3 h-3" />
-            tadan.ai/analyzer
+            localhost:3000/analyzer
           </div>
         </div>
         <RotateCw className="w-3.5 h-3.5 text-white/40" />
