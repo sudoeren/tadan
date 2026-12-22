@@ -4,6 +4,10 @@
 This version (16.2.9) has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` before writing any code. Heed deprecation notices.
 <!-- END:nextjs-agent-rules -->
 
+## Status: archived
+
+The project is no longer maintained or deployed. There is no production environment or live domain; it only runs locally.
+
 ## Stack & conventions
 
 - **Bun** is the primary package manager. Use `bun`, `bunx`, `bun install` — not `npm`/`npx`.

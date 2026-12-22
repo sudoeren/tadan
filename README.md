@@ -9,8 +9,11 @@
 </p>
 
 <p align="center">
-  <a href="https://tadan.erencakar.com"><img src="https://img.shields.io/badge/LIVE_DEMO-tadan.erencakar.com-F97316?style=for-the-badge" alt="Live Demo" /></a>
+  <img src="https://img.shields.io/badge/STATUS-ARCHIVED-6B7280?style=for-the-badge" alt="Status: archived" />
 </p>
+
+> [!WARNING]
+> **This project is archived and no longer maintained.** The hosted version is offline and there is no live demo. The code is kept for reference, and you can still [run it locally](#getting-started). The bundled ad policies are snapshots and may be out of date.
 
 <p align="center">
   <img src="./tadan.gif" alt="tadan demo" width="720" />
@@ -69,7 +72,6 @@ For very short inputs (< 200 chars), RAG is skipped entirely. The full policy do
 | Embeddings | OpenRouter API (`text-embedding-3-small`, 1536d) |
 | Scraper | Cheerio + SSRF guard |
 | Tests | Vitest + Testing Library + Playwright |
-| Analytics | Self-hosted Umami |
 
 ### Engineering decisions worth calling out
 
@@ -78,7 +80,7 @@ For very short inputs (< 200 chars), RAG is skipped entirely. The full policy do
 - **Skip the optimizer when there's nothing to fix**: if the critic returns zero violations, the optimizer is not called. No LLM cost for safe ads.
 - **Rate limit + per-IP / per-user keys**: anonymous users get a tighter bucket, authenticated users get a more generous one. Both keyed on a hashable identifier, not the raw IP, to avoid leaking client identity into logs.
 - **Auto-init Postgres + pgvector**: the dev server's `predev` hook starts the Docker container, waits for it to accept connections, and applies every migration in order. The first analyze call seeds the policy embeddings. There is no manual setup.
-- **Modular policies**: each platform's rules live in their own file. Adding a new platform is one new file plus a one-line addition to the `POLICY_MAP` in `critic.ts`. Outbrain is the next planned addition.
+- **Modular policies**: each platform's rules live in their own file. Adding a new platform is one new file plus a one-line addition to the `POLICY_MAP` in `critic.ts`.
 
 ### Conscious simplifications (deliberate, scoped, easy to lift)
 
@@ -86,7 +88,6 @@ A few things in the codebase are simpler than they would be in a production SaaS
 
 - **In-memory rate limiter** (`src/lib/rate-limit.ts`): a `Map` keyed on hashed IP / user-id, with TTL eviction. Fast, no infra, zero setup. Single-process only. If tadan ever runs across multiple instances, this becomes a per-instance cap (effectively a 2× or 3× raise in the limit) and would need to move to Redis or a similar shared store. Lifting it is a small refactor, not a redesign.
 - **Module-level `embeddingsVerified` flag** (`src/lib/rag.ts`): the seed-once check uses a boolean cached at module load. This avoids a `count(*)` query on every first request per process. Like the rate limiter, it's per-process. Multi-instance deploys would seed each instance independently. The seed is idempotent and cheap, so worst case is a few redundant queries on cold start, not a correctness issue.
-- **Desktop-only**: tadan is currently optimized for desktop. Mobile visitors get a `/mobile-soon` page served by a `proxy.ts` UA-rewrite rather than a broken layout. A full mobile-responsive UI is on the near-term roadmap. The desktop-first product is the right scope for the build challenge, and the mobile path is a known follow-up, not a gap.
 - **Client-side free-search quota**: the `1 free search` limit on the landing page is enforced in `localStorage` and is trivially bypassable (incognito, clear storage, etc.). It's a UX hint to drive sign-ups, not a security boundary. The server-side rate limiter is the real guard.
 
 ---
@@ -328,7 +329,7 @@ Trigger policy embedding seeding. Requires `SEED_API_KEY` env var (passed as `Au
 
 Each policy file is sourced from the platform's official ad policy page and includes a `source` URL plus a "last reviewed" date.
 
-**Roadmap:** Outbrain, X Ads, and LinkedIn are next on the list. The policy database is modular. Adding a new network is one new file in `src/lib/policies/` plus a one-line addition to `POLICY_MAP` in `src/lib/agents/critic.ts`.
+The policy database is modular. Adding a new network is one new file in `src/lib/policies/` plus a one-line addition to `POLICY_MAP` in `src/lib/agents/critic.ts`.
 
 ---
 
